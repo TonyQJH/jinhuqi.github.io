@@ -8,10 +8,10 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-title                    : "Jinhu Qi Homepage"
+title                    : "Jinhu Qi"
 title_separator          : "-"
 name                     : &name "Jinhu Qi"
-description              : &description "personal description"
+description              : &description "Ph.D. student at CUHK working on long-context LLM agents, verifiable planning evaluation, and agent harness engineering."
 url                      : https://tonyqjh.github.io/jinhuqi.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "https://github.com/TonyQJH/jinhuqi.github.io"
@@ -24,9 +24,9 @@ author:
   avatar           : "jinhuqi.png"
   name             : "Jinhu Qi"
   pronouns         : # example: "she/her"  
-  bio              : "Jinhu Qi is a visiting researcher at the HUMANS LAB at the University of Southern California, under the mentorship of Professor Emilio Ferrara. His research centers on Large Language Models (LLMs) applications, particularly in Retrieval-Augmented Generation (RAG) using vector databases and knowledge graphs. Jinhu also explores Chain of Thought (CoT) reasoning, language translation, and misinformation detection. With a Master's in Analytics from USC and a Bachelor's in Computer and Information Science from the University of Oregon, he is currently pursuing a PhD for 2025 to further advance his research in these areas."
-  location         : "Los Angeles, CA"
-  employer         : "University of Southern California"
+  bio              : "Ph.D. student in Computer Science and Engineering at CUHK, advised by Prof. Irwin King. I build the infrastructure that makes long-context, long-horizon LLM agents reliable: context compilation, verifiable planning evaluation, and the harnesses in between."
+  location         : "Hong Kong SAR"
+  employer         : "The Chinese University of Hong Kong"
   uri              : # URL
   email            : "qijinhu1218@gmail.com" 
 
@@ -75,12 +75,12 @@ author:
 
 # Publication Category - The following the list of publication categories and their headings
 publication_category:
-  books:
-    title: 'Books'
-  manuscripts:
-    title: 'Journal Articles'    
+  preprints:
+    title: 'Preprints &amp; Under Review'
   conferences:
     title: 'Conference Papers'
+  manuscripts:
+    title: 'Journal Articles'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
