@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {% assign page_title = page.title | default: site.title %}
+  {% if page.url == '/' %}
+    <title>{{ site.author.name }}</title>
+  {% else %}
+    <title>{{ page_title }} · {{ site.author.name }}</title>
+  {% endif %}
+
+  {% assign desc = page.description | default: page.excerpt | default: site.description %}
+  <meta name="description" content="{{ desc | strip_html | strip_newlines | truncate: 180 }}">
+  <meta name="author" content="{{ site.author.name }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.author.name }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ desc | strip_html | strip_newlines | truncate: 180 }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  {% feed_meta %}
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
+    <nav class="site-nav">
+      {% for item in site.data.navigation.main %}
+        {% assign item_path = item.url | remove_first: site.baseurl %}
+        {% assign is_active = false %}
+        {% if item_path == '/' %}
+          {% if page.url == '/' %}{% assign is_active = true %}{% endif %}
+        {% elsif page.url contains item_path %}
+          {% assign is_active = true %}
+        {% endif %}
+        <a href="{{ item.url | relative_url }}"{% if is_active %} class="is-active"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    {{ content }}
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© {{ site.time | date: '%Y' }} {{ site.author.name }}</div>
+    <div>
+      <a href="mailto:{{ site.author.email }}">Email</a> ·
+      <a href="https://github.com/{{ site.author.github }}">GitHub</a> ·
+      <a href="{{ site.author.googlescholar }}">Scholar</a> ·
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,10 +1,16 @@
 ---
 title: "EviPath: Synthesizing Agent Trajectories Backwards from Evidence"
-excerpt: "265K executable reasoning trajectories reverse-engineered from evidence, so 8B models can acquire agentic capability without online RL.<br/><img src='https://tonyqjh.github.io/jinhuqi.github.io/images/evipath_pipeline.png'>"
 collection: portfolio
+date: 2026-05-01
+featured: true
+summary: "Reverse-engineers executable agent trajectories from evidence instead of discovering them by sparse-reward exploration. 265K trajectories; an 8B model gains +14.7 absolute EM on multi-hop QA."
+tags:
+  - "Agentic post-training"
+  - "Data synthesis"
+  - "Second author"
 ---
 
-![EviPath: Synthesizing Agent Trajectories Backwards from Evidence](https://tonyqjh.github.io/jinhuqi.github.io/images/evipath_pipeline.png)
+![EviPath: Synthesizing Agent Trajectories Backwards from Evidence]({{ site.baseurl }}/images/evipath_pipeline.png)
 
 **Agentic post-training data · KDD 2026 (Oral)** — [paper](https://arxiv.org/abs/2509.23071) · [code](https://github.com/RaynorLEE/EviPath)
 

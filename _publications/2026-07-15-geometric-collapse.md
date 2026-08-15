@@ -8,6 +8,9 @@ date: 2026-07-15
 venue: 'International Conference on Machine Learning (ICML 2026)'
 paperurl: 'https://arxiv.org/abs/2607.06871'
 citation: 'Wentao Zhang, <b>Jinhu Qi</b>, Weiqiang Jin, Yifei Zhang, Chan-Tong Lam, Irwin King. (2026). "Geometric Collapse: When Vision Models Fail to Verify Physical Causality." <i>ICML 2026</i>.'
+authors: "Wentao Zhang, **Jinhu Qi**, Weiqiang Jin, Yifei Zhang, Chan-Tong Lam, Irwin King"
+venue_short: "ICML 2026"
+arxiv: "https://arxiv.org/abs/2607.06871"
 ---
 
 When a visually salient cue conflicts with basic physical structure, does a dense predictor reject the cue or fold it into its geometric prediction?

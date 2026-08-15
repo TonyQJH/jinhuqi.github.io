@@ -1,9 +1,15 @@
 ---
 title: "Vector-RAG: Optimizing Hallucination Issues in LLMs through Retrieval Augmented Generation"
-excerpt: "Combining LLMs with vector databases to enhance recommendation systems and reduce hallucinations<br/><img src='https://tonyqjh.github.io/jinhuqi.github.io/images/tibet_vectorRAG.jpg'>"
 collection: portfolio
+date: 2024-08-01
+featured: false
+summary: "Retrieval-augmented generation over a FAISS vector store of tourism data, lifting generation quality from 0.7429 to 0.9225."
+tags:
+  - "RAG"
+  - "Vector search"
+  - "Earlier work"
 ---
-![WorkFlow](https://tonyqjh.github.io/jinhuqi.github.io/images/tibet_vectorRAG.jpg)
+![WorkFlow]({{ site.baseurl }}/images/tibet_vectorRAG.jpg)
 
 Building on our previous work, we explored the hallucination problem in LLMs by utilizing **Retrieval-Augmented Generation (RAG)**, a technique that retrieves relevant information from a database before generating responses. I collected data on tourist attractions in Tibet, converting it into vectors using pre-trained **BERT** and **TF-IDF** models, which were stored in an **FAISS vector database**. User queries were also converted into vectors, and we tested various retrieval methods to search the database.
 

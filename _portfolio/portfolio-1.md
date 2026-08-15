@@ -1,9 +1,15 @@
 ---
 title: "Fine-tuning LLMs for Enhanced Tourism Recommendations in Tibet"
-excerpt: "Addressing hallucination issues in LLMs to improve tourism recommendations in Tibet<br/><img src='https://tonyqjh.github.io/jinhuqi.github.io/images/tibet_finetuing.png'>"
 collection: portfolio
+date: 2024-06-01
+featured: false
+summary: "Post-training open-weight LLMs on domain data with SFT then ORPO, raising structured extraction accuracy from 0.47 to 0.98."
+tags:
+  - "Post-training"
+  - "SFT / ORPO"
+  - "Earlier work"
 ---
-![WorkFlow](https://tonyqjh.github.io/jinhuqi.github.io/images/tibet_finetuing.png)
+![WorkFlow]({{ site.baseurl }}/images/tibet_finetuing.png)
 
 Since May 2024, I have joined Professor Wang Ke's lab at Sichuan University to integrate LLMs with Tibet tourism. One significant challenge we faced was the **hallucination problem**, where LLMs produced irrelevant or inaccurate responses due to a lack of information about unfamiliar attractions.
 

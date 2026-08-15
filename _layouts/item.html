@@ -1,0 +1,31 @@
+---
+layout: base
+---
+
+<div class="page-head">
+  <div class="eyebrow">
+    {%- if page.collection == 'publications' -%}Publication
+    {%- elsif page.collection == 'portfolio' -%}Project
+    {%- elsif page.collection == 'talks' -%}Talk
+    {%- elsif page.collection == 'teaching' -%}Teaching
+    {%- else -%}{{ page.collection }}{%- endif -%}
+  </div>
+  <h1>{{ page.title }}</h1>
+  <p class="lede">
+    {%- if page.venue %}{{ page.venue }}{% endif -%}
+    {%- if page.date %}{% if page.venue %} · {% endif %}{{ page.date | date: "%b %Y" }}{% endif -%}
+    {%- if page.location %} · {{ page.location }}{% endif -%}
+  </p>
+</div>
+
+<div class="prose">
+  {{ content }}
+
+  {% if page.citation %}
+  <div class="section-note">{{ page.citation }}</div>
+  {% endif %}
+
+  <p style="margin-top:2rem">
+    <a href="{% if page.collection == 'portfolio' %}{{ '/projects/' | relative_url }}{% elsif page.collection == 'publications' %}{{ '/publications/' | relative_url }}{% elsif page.collection == 'talks' %}{{ '/talks/' | relative_url }}{% else %}{{ '/teaching/' | relative_url }}{% endif %}">← Back</a>
+  </p>
+</div>

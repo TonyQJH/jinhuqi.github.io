@@ -1,10 +1,17 @@
 ---
 title: "TREK: A Deterministic Harness for Multi-Constraint Trip Planning"
-excerpt: "800 verifiable planning tasks, a production-style tool sandbox, and an evaluator with no LLM judge.<br/><img src='https://tonyqjh.github.io/jinhuqi.github.io/images/trek_pipeline.png'>"
 collection: portfolio
+date: 2026-08-10
+featured: true
+summary: "800 verifiable trip-planning tasks over a 212,530-record synthetic knowledge base, a production-style RESTful tool sandbox, and a fully deterministic evaluator with no LLM judge. Across 15 frontier agents, the best full-plan rate is 46.2%."
+tags:
+  - "Planning"
+  - "Verifiable evaluation"
+  - "Harness engineering"
+  - "First author"
 ---
 
-![TREK: A Deterministic Harness for Multi-Constraint Trip Planning](https://tonyqjh.github.io/jinhuqi.github.io/images/trek_pipeline.png)
+![TREK: A Deterministic Harness for Multi-Constraint Trip Planning]({{ site.baseurl }}/images/trek_pipeline.png)
 
 **Planning · Verifiable evaluation · Harness engineering** — [paper](https://arxiv.org/abs/2607.26977) · [code](https://github.com/TonyQJH/TREK-A-Travel-Reasoning-and-Evaluation-Kit-for-LLM-Agents-in-Complex-Trip-Planning)
 

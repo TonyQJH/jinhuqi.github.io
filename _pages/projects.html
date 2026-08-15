@@ -1,0 +1,49 @@
+---
+layout: page
+title: "Projects"
+eyebrow: "Systems, benchmarks, and harnesses"
+lede: "The things I actually built. Newest first."
+permalink: /projects/
+redirect_from:
+  - /portfolio/
+wide: true
+---
+
+{% assign current = site.portfolio | where: "featured", true | sort: "date" | reverse %}
+{% assign earlier = site.portfolio | where: "featured", false | sort: "date" | reverse %}
+
+<div class="projects">
+{% for item in current %}
+  <article class="project">
+    <div class="project-top">
+      <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+      <span class="when">{{ item.date | date: "%b %Y" }}</span>
+    </div>
+    <p>{{ item.summary }}</p>
+    <div class="tags">
+      {% for t in item.tags %}<span class="tag{% if forloop.last %} key{% endif %}">{{ t }}</span>{% endfor %}
+    </div>
+  </article>
+{% endfor %}
+</div>
+
+{% if earlier.size > 0 %}
+<p class="section-note">
+  Earlier work — domain RAG and post-training, from before my Ph.D. Kept for the record.
+</p>
+
+<div class="projects">
+{% for item in earlier %}
+  <article class="project">
+    <div class="project-top">
+      <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+      <span class="when">{{ item.date | date: "%b %Y" }}</span>
+    </div>
+    <p>{{ item.summary }}</p>
+    <div class="tags">
+      {% for t in item.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+    </div>
+  </article>
+{% endfor %}
+</div>
+{% endif %}

@@ -1,10 +1,17 @@
 ---
 title: "CCA: Compiling Context Instead of Memorizing It"
-excerpt: "Treating in-context learning as a compilation problem — typed IR plus executable verifiers around a frozen model.<br/><img src='https://tonyqjh.github.io/jinhuqi.github.io/images/cca_pipeline.png'>"
 collection: portfolio
+date: 2026-07-01
+featured: true
+summary: "Treats in-context learning as a compilation problem: raw context becomes a typed IR plus generated Python verifiers around a frozen model. Best overall pass rate on every base model tested on CL-bench, with no weight update."
+tags:
+  - "Long context"
+  - "Context learning"
+  - "Training-free"
+  - "First author"
 ---
 
-![CCA: Compiling Context Instead of Memorizing It](https://tonyqjh.github.io/jinhuqi.github.io/images/cca_pipeline.png)
+![CCA: Compiling Context Instead of Memorizing It]({{ site.baseurl }}/images/cca_pipeline.png)
 
 **Long context · Context learning · Training-free harness** — under review at EMNLP 2026
 

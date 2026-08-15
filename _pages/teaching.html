@@ -1,12 +1,15 @@
 ---
-layout: archive
+layout: page
 title: "Teaching"
 permalink: /teaching/
-author_profile: true
+wide: true
 ---
 
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
+<ul class="entries">
+{% for t in site.teaching reversed %}
+  <li>
+    <p class="entry-title"><a href="{{ t.url | relative_url }}">{{ t.title }}</a></p>
+    <p class="entry-meta">{{ t.venue }} · {{ t.date | date: "%Y" }}{% if t.type %} · <span class="muted">{{ t.type }}</span>{% endif %}</p>
+  </li>
 {% endfor %}
+</ul>

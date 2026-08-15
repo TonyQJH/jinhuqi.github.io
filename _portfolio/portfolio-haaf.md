@@ -1,7 +1,13 @@
 ---
 title: "HAAF: Beyond Benchmark Islands"
-excerpt: "Trustworthiness is distributional. A five-property profile measured over a scenario manifold, with a closed red-team/blue-team loop."
 collection: portfolio
+date: 2026-06-01
+featured: true
+summary: "Trustworthiness measured as a five-property profile over a scenario manifold rather than an isolated benchmark: 13 models, 2,600 trajectories, and a closed red-team → blue-team → re-evaluation loop."
+tags:
+  - "Evaluation"
+  - "Red-teaming"
+  - "First author"
 ---
 
 **Evaluation · Red-teaming · KDD 2026 Workshop on Agent4IR (Oral)** — [paper](https://arxiv.org/abs/2603.14987) · [code](https://github.com/TonyQJH/haaf-pilot)
