@@ -2,7 +2,7 @@
 layout: page
 title: "Curriculum Vitae"
 eyebrow: "Full record"
-lede: "Ph.D. student at CUHK. Ten papers in the past year, six as first author. I build the data, sandboxes, and evaluators as well as the models."
+lede: "Ph.D. student at CUHK. Ten papers, six as first author — seven of them in 2026 alone. I build the data, sandboxes, and evaluators as well as the models."
 permalink: /cv/
 redirect_from:
   - /resume
