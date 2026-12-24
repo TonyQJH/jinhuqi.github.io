@@ -21,7 +21,9 @@
     {% endfor %}
   </ol>
   <details class="citation-source">
-    <summary>Google Scholar · <span data-snapshot-date>{{ stats.as_of | date: "%d %b %Y" }}</span> {% include icon.html name="down" %}</summary>
-    <p>Each bar shows citations received that year, not a running total.{% if reported != stats.total %} Google Scholar reports {{ stats.total }} overall and {{ reported }} across the years shown.{% endif %}</p>
+    <summary><span data-metric-source>{{ stats.source }}</span> · <span data-snapshot-date>{{ stats.as_of | date: "%d %b %Y" }}</span> {% include icon.html name="down" %}</summary>
+    <p><span data-metric-note>Each bar shows citations received that year, not a running total.{% if reported != stats.total %} {{ stats.source }} reports {{ stats.total }} overall and {{ reported }} across the years shown.{% endif %}</span>
+      <a data-metric-link href="{% if stats.source == 'alphaXiv' %}https://www.alphaxiv.org/@jinhu-qi{% else %}{{ site.author.googlescholar | escape }}{% endif %}" data-zh="数据来源">Source</a>
+    </p>
   </details>
 </section>

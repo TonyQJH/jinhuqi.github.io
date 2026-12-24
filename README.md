@@ -10,8 +10,9 @@ list and citations. The fonts and illustrations are served locally.
 - Edit `_pages/about.md` for the short bio and `_data/news.yml` for news (newest
   month first). The three peaks link to `context`, `planning` and `verification`
   in `_pages/research.md`.
-- `_data/citations.json` holds the last verified [Scholar profile](https://scholar.google.com/citations?user=chfNrdYAAAAJ)
-  snapshot. Scholar's overall count is not necessarily the sum of the years.
+- `_data/citations.json` holds the last verified citation data for the
+  [Scholar profile](https://scholar.google.com/citations?user=chfNrdYAAAAJ).
+  The overall count is not necessarily the sum of the years.
   The `papers` keys match publication filenames; `id` is the part of
   `citation_for_view` after the colon. `null` is an unreported count, not zero.
 - Add a paper in `_publications/` with a stable `/publication/YYYY-MM-DD-slug`
@@ -46,12 +47,19 @@ list and citations. The fonts and illustrations are served locally.
 
 ## Citation updates
 
-The `Refresh Scholar citations` GitHub Actions workflow runs Mondays at 02:17 UTC
-and can be dispatched manually. It reads one public profile page, checks the
-author, year series and known paper IDs, and commits only the verified JSON.
-If Scholar rate limits the request, presents a verification page or merges a
-record, the workflow fails without writing new counts. Inspect the public
-profile and update the IDs in the snapshot if necessary.
+The `Refresh citation snapshot` GitHub Actions workflow runs Mondays at 02:17 UTC
+and can be dispatched manually. Google Scholar blocks requests from the runner,
+so the scheduled job checks the [public alphaXiv profile](https://www.alphaxiv.org/@jinhu-qi)
+for newer **aggregate** metrics. It verifies the linked Scholar ID, author,
+source timestamp and year series. An older snapshot is ignored. A refused
+request or changed response format fails closed without modifying any counts.
+The visible source and date change with the data.
+
+Per-paper counts have a separate date. To refresh them, open the public
+Google Scholar profile, expand the full publication list and save the page
+as HTML outside the repository. Run `bundle exec ruby _scripts/update-citations.rb /path/to/profile.html`.
+This validates the author and every linked work ID before updating the JSON.
+Check the diff and commit only `_data/citations.json`, never the source HTML.
 
 The static sites render bundled data and check the source repository's public
 JSON for newer values on the home and publications pages. No credentials are

@@ -5,7 +5,9 @@
   const count = n => Number.isSafeInteger(n) && n >= 0;
   const valid = data =>
     data?.profile === snapshot.profile &&
+    ['Google Scholar', 'alphaXiv'].includes(data.source) &&
     /^\d{4}-\d{2}-\d{2}$/.test(data.as_of) && data.as_of >= snapshot.as_of &&
+    /^\d{4}-\d{2}-\d{2}$/.test(data.papers_as_of) && data.papers_as_of >= snapshot.papers_as_of &&
     metrics.every(key => count(data[key])) && data.total > 0 &&
     Array.isArray(data.annual) && data.annual.length >= snapshot.annual.length &&
     data.annual.every(({ year, count: n }, i) => count(n) && count(year) && year >= 2024 &&
@@ -16,8 +18,9 @@
     });
 
   function render() {
-    const date = new Date(snapshot.as_of + 'T00:00:00Z');
     document.querySelectorAll('[data-snapshot-date]').forEach(node => {
+      const iso = node.dataset.snapshotDate === 'papers' ? snapshot.papers_as_of : snapshot.as_of;
+      const date = new Date(iso + 'T00:00:00Z');
       node.textContent = date.toLocaleDateString(siteText('en-GB', 'zh-CN'), {
         day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
       });
@@ -40,9 +43,12 @@
         return item;
       }));
       const shown = snapshot.annual.reduce((sum, entry) => sum + entry.count, 0);
-      document.querySelector('.citation-source p').textContent = siteText(
-        `Bars show citations received in each year. Scholar reports ${snapshot.total} overall and ${shown} across the years shown.`,
-        `柱形图展示每年收到的引用，非累计值。谷歌学术报告的总引用为 ${snapshot.total}，图示年份合计为 ${shown}。`
+      document.querySelector('[data-metric-source]').textContent = snapshot.source;
+      document.querySelector('[data-metric-link]').href = snapshot.source === 'alphaXiv'
+        ? 'https://www.alphaxiv.org/@jinhu-qi' : document.querySelector('.citations .text-link').href;
+      document.querySelector('[data-metric-note]').textContent = siteText(
+        `Bars show citations received in each year. ${snapshot.source} reports ${snapshot.total} overall and ${shown} across the years shown.`,
+        `柱形图展示每年收到的引用，非累计值。${snapshot.source} 报告的总引用为 ${snapshot.total}，图示年份合计为 ${shown}。`
       );
     }
     document.dispatchEvent(new CustomEvent('site:citations', { detail: snapshot }));
