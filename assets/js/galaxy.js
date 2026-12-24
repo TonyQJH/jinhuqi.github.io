@@ -1,5 +1,6 @@
 (() => {
   const panel = document.getElementById('sky-panel');
+  const dialog = panel.closest('dialog');
   const list = document.getElementById('paper-list');
   const controls = document.querySelectorAll('.view-switch button');
   const sky = panel.querySelector('.sky');
@@ -7,15 +8,25 @@
   const groups = [...panel.querySelectorAll('.cluster')];
   const focusButtons = panel.querySelectorAll('[data-focus]');
   const stars = [...panel.querySelectorAll('.star')];
-  const papers = new Map([...list.querySelectorAll('[data-paper]')].map(p => [p.dataset.paper, p]));
+  const papers = new Map([...document.querySelectorAll('#paper-list [data-paper]')].map(p => [p.dataset.paper, p]));
   const edges = [];
   const detail = document.getElementById('star-detail');
   const pointers = new Map();
   let data = JSON.parse(document.getElementById('citation-data').textContent);
-  let selected = stars.find(star => star.classList.contains('prize')) || stars[0];
-  let mapOpen = location.hash === '#galaxy';
+  const featured = stars.find(star => star.classList.contains('prize')) || stars[0];
+  let selected = featured;
   let highlight = 'all';
   let dragging = false;
+
+  function title({ dataset: paper }) {
+    return siteText(paper.title, paper.titleZh || paper.title);
+  }
+
+  function distinction({ dataset: { award } }) {
+    if (award === 'Best Paper Award') return siteText(award, '最佳论文奖');
+    if (award === 'Oral') return siteText(award, '口头报告');
+    return award;
+  }
 
   function cited(star) {
     const n = data.papers[star.dataset.key]?.count;
@@ -26,24 +37,20 @@
   function select(star) {
     if (!star) return;
     selected = star;
-    const work = papers.get(star.dataset.key);
-    const link = work.querySelector('h3 a');
+    const paper = star.dataset;
     const label = panel.querySelector(`.sky-legend [data-topic="${star.dataset.topic}"] .topic-label`);
     detail.querySelector('.star-topic').textContent = label.textContent;
     detail.querySelector('.star-topic').dataset.topic = star.dataset.topic;
-    detail.querySelector('.star-title').textContent = link.textContent;
-    detail.querySelectorAll('a').forEach(a => { a.href = link.href; });
-    const venue = work.querySelector('.venue').cloneNode(true);
-    const award = venue.querySelector('.distinction, .award');
-    award?.remove();
+    detail.querySelector('.star-title').textContent = title(star);
+    detail.querySelectorAll('a').forEach(a => { a.href = paper.url; });
     const venueLine = detail.querySelector('.star-venue');
-    venueLine.textContent = venue.textContent.trim();
-    if (award) {
+    venueLine.textContent = paper.venue;
+    if (paper.award) {
       const emphasis = document.createElement('span');
-      emphasis.textContent = award.textContent.trim();
+      emphasis.textContent = distinction(star);
       venueLine.append(emphasis);
     }
-    detail.querySelector('.star-finding').textContent = work.querySelector('.finding').textContent;
+    detail.querySelector('.star-finding').textContent = siteText(paper.finding, paper.findingZh || paper.finding);
     detail.querySelector('.star-count').textContent = cited(star);
     for (const item of stars) item.setAttribute('aria-pressed', item === star);
     for (const { a, b, line } of edges) {
@@ -64,7 +71,13 @@
       if (rect.left < bounds.left || rect.right > bounds.right ||
           rect.top < bounds.top || rect.bottom + 20 > bounds.bottom) resetView();
     });
-    star.addEventListener('click', () => select(star));
+    star.addEventListener('click', () => {
+      select(star);
+      // In the stacked home view a tap would otherwise update a card below the fold.
+      if (dialog && matchMedia('(max-width: 54rem)').matches) {
+        detail.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'instant' : 'smooth' });
+      }
+    });
     star.addEventListener('pointerenter', e => {
       if (e.pointerType === 'mouse' && !star.disabled && !pointers.size) select(star);
     });
@@ -267,9 +280,19 @@
   }));
 
   function render() {
-    list.hidden = mapOpen;
+    const mapOpen = dialog ? dialog.open : location.hash === '#galaxy';
+    if (list) list.hidden = mapOpen;
     controls.forEach(button => button.setAttribute('aria-pressed', (button.dataset.view === 'galaxy') === mapOpen));
-    const visible = stars.filter(star => !papers.get(star.dataset.key).hidden);
+    if (!mapOpen) {
+      panel.hidden = true;
+      pointers.clear();
+      sky.classList.remove('panning');
+      syncMotion();
+      return;
+    }
+    // Only the publications page has a filterable list. Both maps carry their own details.
+    for (const star of stars) star.hidden = papers.get(star.dataset.key)?.hidden ?? false;
+    const visible = stars.filter(star => !star.hidden);
     if (!visible.some(star => matches(star, highlight))) highlight = 'all';
     for (const button of focusButtons) {
       const key = button.dataset.focus;
@@ -285,35 +308,39 @@
       }
     }
     for (const star of stars) {
-      const work = papers.get(star.dataset.key);
-      star.hidden = work.hidden;
       star.disabled = !matches(star, highlight);
       const count = data.papers[star.dataset.key]?.count;
       star.classList.toggle('unreported', count == null);
       star.style.setProperty('--diameter', `${Math.min(32, 10 + 2.75 * Math.sqrt(count ?? 0))}px`);
-      const award = star.classList.contains('prize') ? siteText(' · Best Paper Award', ' · 最佳论文奖') : '';
-      star.setAttribute('aria-label', `${work.querySelector('h3').textContent}${award} · ${cited(star)}`);
+      star.setAttribute('aria-label', [title(star), distinction(star), cited(star)].filter(Boolean).join(' · '));
     }
     const next = visible.includes(selected) && !selected.disabled ? selected : visible.find(s => !s.disabled);
-    panel.hidden = !mapOpen || !next;
+    panel.hidden = !next;
     if (!panel.hidden) {
       layout();
       select(next);
     }
     syncMotion();
   }
-  controls.forEach(button => button.addEventListener('click', () => {
-    mapOpen = button.dataset.view === 'galaxy';
-    const url = new URL(location.href);
-    url.hash = mapOpen ? 'galaxy' : '';
-    history.replaceState(history.state, '', url);
-    render();
-  }));
-  window.addEventListener('hashchange', () => {
-    mapOpen = location.hash === '#galaxy';
-    render();
-  });
-  document.addEventListener('library:filter', () => { resetView(); render(); });
+  if (dialog) {
+    dialog.addEventListener('galaxy:open', event => {
+      selected = featured;
+      highlight = 'all';
+      rotating = !reduced.matches && !event.detail.paused;
+      resetView();
+      render();
+    });
+    dialog.addEventListener('close', render);
+  } else {
+    controls.forEach(button => button.addEventListener('click', () => {
+      const url = new URL(location.href);
+      url.hash = button.dataset.view === 'galaxy' ? 'galaxy' : '';
+      history.replaceState(history.state, '', url);
+      render();
+    }));
+    window.addEventListener('hashchange', render);
+    document.addEventListener('library:filter', () => { resetView(); render(); });
+  }
   document.addEventListener('site:citations', event => {
     data = event.detail;
     render();

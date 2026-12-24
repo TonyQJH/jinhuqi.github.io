@@ -82,20 +82,20 @@
   <link rel="preload" as="font" href="{{ '/assets/fonts/newsreader.woff2' | relative_url }}" type="font/woff2" crossorigin>
   {% assign version = site.time | date: '%s' %}
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ version }}">
+  {% if page.url == '/' or page.url == '/publications/' %}<link rel="stylesheet" href="{{ '/assets/css/galaxy.css' | relative_url }}?v={{ version }}">{% endif %}
   {% if page.url == '/' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ version }}">{% endif %}
   {% if page.url == '/cv/' %}<link rel="stylesheet" href="{{ '/assets/css/cv.css' | relative_url }}?v={{ version }}">{% endif %}
   {% if page.url == '/card/' %}<link rel="stylesheet" href="{{ '/assets/css/card.css' | relative_url }}?v={{ version }}">{% endif %}
-  {% if page.url == '/publications/' %}<link rel="stylesheet" href="{{ '/assets/css/galaxy.css' | relative_url }}?v={{ version }}">{% endif %}
   <script defer src="{{ '/assets/js/site.js' | relative_url }}?v={{ version }}"></script>
   {% if has_experiment %}
     <link rel="stylesheet" href="{{ '/assets/css/experiment.css' | relative_url }}?v={{ version }}">
     <script defer src="{{ '/assets/js/experiment.js' | relative_url }}?v={{ version }}"></script>
   {% endif %}
-  {% if page.url == '/' %}<script defer src="{{ '/assets/js/landscape.js' | relative_url }}?v={{ version }}"></script>{% endif %}
-  {% if page.url == '/publications/' %}<script defer src="{{ '/assets/js/galaxy.js' | relative_url }}?v={{ version }}"></script>{% endif %}
   {% if page.url == '/card/' %}<script defer src="{{ '/assets/js/card.js' | relative_url }}?v={{ version }}"></script>{% endif %}
   {% if page.url == '/' or page.url == '/publications/' %}
     <script id="citation-data" type="application/json"{% if jekyll.environment == "production" %} data-source="https://raw.githubusercontent.com/TonyQJH/jinhuqi.github.io/master/_data/citations.json"{% endif %}>{{ site.data.citations | jsonify }}</script>
+    <script defer src="{{ '/assets/js/galaxy.js' | relative_url }}?v={{ version }}"></script>
+    {% if page.url == '/' %}<script defer src="{{ '/assets/js/landscape.js' | relative_url }}?v={{ version }}"></script>{% endif %}
     <script defer src="{{ '/assets/js/citations.js' | relative_url }}?v={{ version }}"></script>
   {% endif %}
   {% feed_meta %}

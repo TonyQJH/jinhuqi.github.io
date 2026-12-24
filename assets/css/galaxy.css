@@ -43,7 +43,7 @@
   transition: box-shadow .25s;
 }
 [data-theme="dark"] .galaxy-orbit { --violet: #c3a2ff; }
-.view-switch button:is(:hover, :focus-visible) .galaxy-orbit {
+:is(.view-switch button, .galaxy-launch):is(:hover, :focus-visible) .galaxy-orbit {
   box-shadow: inset 0 0 0 1px #8298ffbf, 0 0 .75rem #777dff52;
 }
 .galaxy-orbit::before, .galaxy-orbit::after {
@@ -69,7 +69,7 @@
 }
 /* The rounded button itself is the path, including when the locale changes. */
 @supports (offset-path: border-box) {
-  .view-switch [data-view="galaxy"]::after {
+  .view-switch [data-view="galaxy"]::after, .galaxy-launch::after {
     content: "";
     position: absolute;
     top: 0;

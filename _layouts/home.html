@@ -43,11 +43,32 @@ layout: base
       {% include peak.html key="planning" label="Planning" zh="规划" paper="2026-08-10-trek" %}
       {% include peak.html key="verification" label="Verification" zh="验证" paper="2026-07-01-cca" %}
     </div>
+    <button type="button" class="galaxy-launch js-only" aria-haspopup="dialog" aria-controls="home-galaxy"
+      aria-label="Explore Galaxy" data-label-zh="探索论文星系">
+      {% include icon.html name="galaxy" %}
+      <span><span class="launch-verb" data-zh="探索">Explore </span><span data-zh="论文星系">Galaxy</span></span>
+      <span class="galaxy-orbit" aria-hidden="true"></span>
+    </button>
     <button class="motion-toggle js-only" type="button" aria-label="Pause animation" data-label-zh="暂停动画" aria-pressed="false">
       <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path class="pause-icon" d="M5 4h3v12H5zm7 0h3v12h-3z"/><path class="play-icon" d="m5 3 12 7-12 7z"/></svg>
     </button>
   </nav>
 </section>
+
+<dialog id="home-galaxy" aria-labelledby="galaxy-title" data-theme="dark">
+  <div class="galaxy-stage">
+    <div class="galaxy-content">
+      <div class="galaxy-bar">
+        <h2 id="galaxy-title">{% include icon.html name="galaxy" %} <span data-zh="论文星系">Research Galaxy</span></h2>
+        <button type="button" class="galaxy-return" autofocus>
+          {% include icon.html name="right" %} <span data-zh="返回山景">Back to peaks</span>
+        </button>
+      </div>
+      {% include galaxy.html %}
+    </div>
+  </div>
+  <canvas class="stardust" aria-hidden="true" hidden></canvas>
+</dialog>
 
 <div class="home-columns">
   <section aria-labelledby="selected">
@@ -59,7 +80,7 @@ layout: base
     {% for paper in selected %}
       {% include paper.html paper=paper featured=true %}
     {% endfor %}
-    <a class="text-link galaxy-link js-only" href="{{ '/publications/' | relative_url }}#galaxy">
+    <a class="text-link galaxy-link js-only" href="{{ '/publications/' | relative_url }}#galaxy" aria-haspopup="dialog" aria-controls="home-galaxy">
       {% include icon.html name="galaxy" %} <span data-zh="在论文星系中探索研究关联">Explore the research galaxy</span> {% include icon.html name="right" %}
     </a>
   </section>

@@ -75,6 +75,7 @@
 .landscape {
   --bleed: min(3.8vw, 3.25rem);
   --pin: #2455f3;
+  container-type: inline-size;
   position: relative;
   isolation: isolate;
   width: calc(100% + 2 * var(--bleed));
@@ -181,6 +182,102 @@
 .peak:focus + .peak-note { opacity: 1; transform: translate(-50%, 0); }
 @media (hover: hover) {
   .terrain:not(:focus-within) .peak:hover + .peak-note { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* This control stays fixed while the terrain tilts underneath it. */
+.galaxy-launch {
+  position: absolute;
+  top: 0;
+  right: var(--bleed);
+  display: inline-flex;
+  align-items: center;
+  gap: .44rem;
+  min-height: 2.75rem;
+  padding: 0 .88rem;
+  border-radius: .48rem;
+  background: var(--bg);
+  color: var(--blue);
+  font-size: .91rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.landscape.still .galaxy-launch::after,
+.landscape.still .galaxy-orbit::before,
+.landscape.still .galaxy-orbit::after { animation-play-state: paused; }
+@container (max-width: 34rem) {
+  .galaxy-launch { top: -1.55rem; padding: 0 .6rem; font-size: .84rem; }
+  .launch-verb { display: none; }
+}
+
+/* The transparent top layer keeps the actual peaks visible during the dissolve. */
+html:has(#home-galaxy[open]) { scrollbar-gutter: stable; }
+#home-galaxy {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+#home-galaxy::backdrop { background: transparent; backdrop-filter: none; }
+.galaxy-stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: radial-gradient(ellipse at 40% 38%, #152852, transparent 74%), #060c1c;
+}
+.galaxy-content {
+  flex: none;
+  width: min(70rem, calc(100% - 3rem));
+  margin: auto;
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+.galaxy-bar, .galaxy-bar h2, .galaxy-return { display: flex; align-items: center; gap: .55rem; }
+.galaxy-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  justify-content: space-between;
+  padding-block: max(.9rem, env(safe-area-inset-top)) .9rem;
+  background: #080f23f5;
+}
+.galaxy-bar h2 { font: 570 1.25rem/1.25 var(--sans); margin: 0; letter-spacing: -.02em; }
+.galaxy-bar .icon { color: #a6c5ff; }
+.galaxy-return {
+  min-height: 2.75rem;
+  padding: 0 .95rem;
+  border-radius: .6rem;
+  border: 1px solid #41557d;
+  color: #e1eaff;
+  font-size: .92rem;
+  font-weight: 550;
+}
+.galaxy-return .icon { transform: rotate(180deg); }
+.galaxy-return:hover, .galaxy-return:focus-visible { background: #1c3056; color: white; }
+#home-galaxy .stellar-map { box-shadow: 0 .65rem 2.6rem #03091638; }
+#home-galaxy .sky-caption { color: #b2bfd9; }
+.stardust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+@media (min-width: 54.01rem) {
+  #home-galaxy .sky { min-height: clamp(32rem, 100dvh - 15rem, 38rem); }
+}
+@media (min-width: 54.01rem) and (min-height: 55rem) {
+  .galaxy-bar { background: transparent; }
+}
+@media (max-width: 40rem) {
+  .galaxy-content { width: calc(100% - 1.25rem); }
+  .galaxy-bar { padding: max(.6rem, env(safe-area-inset-top)) .25rem .6rem; }
+  .galaxy-bar h2 { font-size: 1rem; gap: .35rem; }
+  .galaxy-return { font-size: .84rem; gap: .25rem; padding: 0 .6rem; }
+  #home-galaxy .sky-caption { padding-inline: .35rem; }
 }
 
 .home-columns {
@@ -357,6 +454,7 @@ aside { padding-left: clamp(1.75rem, 3.25vw, 3rem); border-left: 1px solid var(-
   .social a { gap: .35rem; }
   .social .primary { padding-inline: .7rem; }
   .landscape { width: calc(100% + 1.8rem); margin: 3.5rem -.9rem .3rem; }
+  .galaxy-launch { right: .9rem; }
   .peak-note { font-size: .8rem; bottom: 0; width: 84%; padding: .55rem .7rem; }
   .peak-note b { font-size: .84rem; }
   .motion-toggle { bottom: 0; }

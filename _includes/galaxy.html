@@ -20,6 +20,10 @@
             <button type="button" class="star{% if work.award == 'Best Paper Award' %} prize{% endif %}"
               data-key="{{ key }}" data-topic="{{ point.topic | default: 'evaluation' }}"
               data-name="{{ point.label | default: key | escape }}"
+              data-url="{{ work.url | relative_url | escape }}" data-venue="{{ work.venue_short | escape }}"
+              {% if work.award %}data-award="{{ work.award | escape }}"{% endif %}
+              data-title="{{ work.title | escape }}" data-title-zh="{{ point.title_zh | escape }}"
+              data-finding="{{ point.finding | default: work.excerpt | escape }}" data-finding-zh="{{ point.finding_zh | escape }}"
               data-related="{{ point.related | join: '|' | escape }}" aria-controls="star-detail" aria-pressed="false">
               <span class="star-dot"></span>
               <span class="star-name">{{ point.label | default: work.title | truncate: 12 | escape }}</span>
