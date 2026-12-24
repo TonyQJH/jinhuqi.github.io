@@ -12,6 +12,8 @@ title                    : "Jinhu Qi"
 title_separator          : "-"
 name                     : &name "Jinhu Qi"
 description              : &description "Jinhu Qi (齐金虎) is a Ph.D. student at The Chinese University of Hong Kong (CUHK) studying LLM agents, conversational memory and verifiable planning."
+primary_url              : https://jinhuqi.github.io
+# The source repository still serves the original project path.
 url                      : https://tonyqjh.github.io
 baseurl                  : "/jinhuqi.github.io"
 repository               : "https://github.com/TonyQJH/jinhuqi.github.io"
@@ -234,6 +236,10 @@ collections:
 
 # These settings control how pages and collections are included in the site
 defaults:
+  - scope:
+      path: "files/CV_Undergraduate_Master_Transcripts.pdf"
+    values:
+      sitemap: false
   - scope:
       path: ""
       type: pages

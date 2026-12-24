@@ -1,6 +1,6 @@
 # Jinhu Qi · 齐金虎
 
-Personal [academic website](https://tonyqjh.github.io/) for a Ph.D.
+Personal [academic website](https://jinhuqi.github.io/) for a Ph.D.
 student at CUHK working on reliable LLM agents, conversational memory and
 verifiable planning. Jekyll builds the pages, including the complete publication
 list and citations. The fonts and illustrations are served locally.
@@ -49,33 +49,33 @@ bundle exec jekyll serve
 
 ## Publishing
 
-This is the source repository. Pushing `master` updates the
-[original project site](https://tonyqjh.github.io/jinhuqi.github.io/). Its
-`baseurl` must stay `/jinhuqi.github.io` for existing links. Both deployments
-use the short user-domain URL as the canonical address in production.
+The primary site is [jinhuqi.github.io](https://jinhuqi.github.io/), served from
+the [organization's Pages repository](https://github.com/jinhuqi/jinhuqi.github.io).
+This repository remains the Jekyll source. `primary_url` is used for sharing,
+canonical metadata and the CV. `url` and `baseurl` in `_config.yml` are the
+original project deployment's settings; keep its `/jinhuqi.github.io` prefix.
 
-The [user site](https://github.com/TonyQJH/TonyQJH.github.io) is a separate
-static deployment. To refresh it after a source change:
+Pushing `master` updates the [original project site](https://tonyqjh.github.io/jinhuqi.github.io/).
+The [previous root site](https://github.com/TonyQJH/TonyQJH.github.io) and
+the new organization site use static builds. Both legacy sites send visitors
+to the corresponding primary page, retaining queries and section anchors.
+The rendered pages also work without JavaScript.
 
 ```bash
-# Once, in a fresh source checkout:
+# Once, in a fresh source checkout
+gh repo clone jinhuqi/jinhuqi.github.io local/jinhuqi.github.io
 gh repo clone TonyQJH/TonyQJH.github.io local/tonyqjh.github.io
 
-# Each release, from the source checkout:
+# Build both from the same source revision
+git -C local/jinhuqi.github.io pull --ff-only
 git -C local/tonyqjh.github.io pull --ff-only
 bundle exec ruby _scripts/build-root.rb
+bundle exec ruby _scripts/build-root.rb TonyQJH
+git -C local/jinhuqi.github.io status --short
 git -C local/tonyqjh.github.io status --short
-# Review the generated changes before committing.
-git -C local/tonyqjh.github.io add -A
-git -C local/tonyqjh.github.io commit -m "Refresh site from $(git rev-parse --short HEAD)"
-git -C local/tonyqjh.github.io push origin main
 ```
 
-The script builds with an empty `baseurl`, includes the site assets, linked
-images and the two public downloads, and writes `.nojekyll`. The output
-checkout is for generated files only; never edit the website there.
-
-The same build supports `bundle exec ruby _scripts/build-root.rb jinhuqi`
-once the owner controls the corresponding GitHub organization and its Pages
-repository is cloned to `local/jinhuqi.github.io`. Verify the new site before
-changing public profile links or the URLs embedded in the CV.
+Review, commit and push `main` in each output checkout, publishing the primary
+site first. The script uses an empty `baseurl`, includes only site assets,
+linked images and the two public downloads, and writes `.nojekyll`. Do not edit
+generated files by hand.

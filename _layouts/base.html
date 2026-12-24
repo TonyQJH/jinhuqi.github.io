@@ -13,9 +13,18 @@
   </script>
   {% capture page_title %}{% if page.url == '/' %}{{ site.author.name }} ({{ site.author.chinese_name }}) · LLM Agents at CUHK{% else %}{{ page.title }} · {{ site.author.name }}{% endif %}{% endcapture %}
   {% assign desc = page.description | default: page.summary | default: page.excerpt | default: page.lede | default: site.description | strip_html | strip_newlines | truncate: 180 | escape %}
-  {% comment %}Both deployments recommend the short URL; local navigation always respects baseurl.{% endcomment %}
   {% assign canonical = page.url | absolute_url %}
-  {% if jekyll.environment == "production" %}{% assign canonical = site.url | append: page.url %}{% endif %}
+  {% if jekyll.environment == "production" %}
+    {% assign canonical = site.primary_url | append: page.url %}
+    {% if site.url != site.primary_url and page.url != '/404.html' %}
+    <script>
+      // Keep bookmarked sections and queries intact on both previous sites.
+      if (location.origin === {{ site.url | jsonify }}) {
+        location.replace({{ canonical | jsonify }} + location.search + location.hash);
+      }
+    </script>
+    {% endif %}
+  {% endif %}
   <title>{{ page_title | escape }}</title>
   <meta name="description" content="{{ desc }}">
   <meta name="author" content="{{ site.author.name }}">
@@ -25,7 +34,7 @@
   <meta property="og:title" content="{{ page_title | escape }}">
   <meta property="og:description" content="{{ desc }}">
   <meta property="og:url" content="{{ canonical }}">
-  <meta property="og:image" content="{{ '/assets/art/share.jpg' | absolute_url }}">
+  <meta property="og:image" content="{{ site.primary_url }}/assets/art/share.jpg">
   <meta property="og:image:alt" content="Jinhu Qi, Ph.D. student at CUHK">
   <meta name="twitter:card" content="summary_large_image">
   {% if page.url == '/' %}
@@ -40,7 +49,7 @@
       "jobTitle": "Ph.D. student in Computer Science and Engineering",
       "description": {{ site.author.bio | jsonify }},
       "url": {{ canonical | jsonify }},
-      "image": {{ '/images/' | append: site.author.avatar | absolute_url | jsonify }},
+      "image": {{ site.primary_url | append: '/images/' | append: site.author.avatar | jsonify }},
       "affiliation": {"@type": "CollegeOrUniversity", "name": {{ site.author.employer | jsonify }}},
       "sameAs": [{{ site.author.lab | jsonify }}, {{ site.author.googlescholar | jsonify }}, "https://github.com/{{ site.author.github }}", "https://www.linkedin.com/in/{{ site.author.linkedin }}/"]
     }

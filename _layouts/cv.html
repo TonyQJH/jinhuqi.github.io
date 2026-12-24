@@ -13,7 +13,7 @@ layout: base
       <p class="cv-role">{% include phd-year.html as_of=page.updated %} · {{ site.author.employer }}</p>
       <div class="cv-contact">
         <a href="mailto:{{ site.author.academic_email }}">{{ site.author.academic_email }}</a>
-        <a href="{{ '/' | relative_url }}">Homepage</a>
+        <a href="{{ site.primary_url }}/">{{ site.primary_url | remove: 'https://' }}</a>
         <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
         <a href="https://github.com/{{ site.author.github }}">GitHub</a>
         <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>

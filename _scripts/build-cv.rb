@@ -18,7 +18,7 @@ Dir.mktmpdir("jinhu-cv-") do |dir|
   doc = Nokogiri::HTML5(File.read(File.join(site_dir, "cv/index.html")))
   abort "A selected paper could not be resolved." if doc.at_css('.cv-paper a[href=""]')
   doc.css("script, link, .site-header, .site-footer, .skip, .cv-download, .cv h3 img").remove
-  doc.css('a[href^="/"]').each { |link| link["href"] = config["url"] + link["href"] }
+  doc.css('a[href^="/"]').each { |link| link["href"] = config.fetch("primary_url") + link["href"] }
 
   # Render without a server, CDN requests or font-loading races.
   css = %w[main cv].map { |name| File.read("#{site_dir}/assets/css/#{name}.css") }.join("\n")
