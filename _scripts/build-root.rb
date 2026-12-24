@@ -3,12 +3,16 @@
 require "jekyll"
 
 Dir.chdir(File.expand_path("..", __dir__))
-destination = "local/tonyqjh.github.io"
-abort "Clone TonyQJH/TonyQJH.github.io into #{destination} first." unless File.directory?("#{destination}/.git")
+owner = ARGV.fetch(0, "TonyQJH")
+abort "Usage: build-root.rb [TonyQJH|jinhuqi]" unless %w[TonyQJH jinhuqi].include?(owner)
+host = "#{owner.downcase}.github.io"
+destination = "local/#{host}"
+abort "Clone #{owner}/#{host} into #{destination} first." unless File.directory?("#{destination}/.git")
 abort "The output checkout has uncommitted changes." unless `git -C #{destination} status --porcelain`.empty? && $?.success?
 
 ENV["JEKYLL_ENV"] = "production"
 config = Jekyll.configuration(
+  "url" => "https://#{host}",
   "baseurl" => "",
   "destination" => destination,
   "strict_front_matter" => true,
@@ -30,6 +34,6 @@ File.write("#{destination}/.nojekyll", "")
 File.write("#{destination}/README.md", <<~README)
   # Jinhu Qi · 齐金虎
 
-  Published copy of [my academic homepage](https://tonyqjh.github.io/).
+  Published copy of [my academic homepage](https://#{host}/).
   The [Jekyll source and publishing instructions](https://github.com/TonyQJH/jinhuqi.github.io) live in the project repository.
 README

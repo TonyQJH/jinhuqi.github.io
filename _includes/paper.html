@@ -5,7 +5,10 @@
   {% endif %}
   <div class="paper-body">
     <div class="venue{% if p.category == 'preprints' %} preprint{% endif %}">
-      {{ p.venue_short | escape }}{% if p.award %}<span class="award">{{ p.award }}</span>{% endif %}
+      {% if p.venue_url %}<a href="{{ p.venue_url }}">{{ p.venue_short | escape }}</a>{% else %}{{ p.venue_short | escape }}{% endif %}
+      {% if p.award == "Best Paper Award" %}
+        <span class="distinction">{% include icon.html name="award" %} {{ p.award }}</span>
+      {% elsif p.award %}<span class="award">{{ p.award }}</span>{% endif %}
     </div>
     <h3><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h3>
     <p class="authors">{{ p.authors | escape | replace: '**Jinhu Qi**', '<strong>Jinhu Qi</strong>' }}</p>

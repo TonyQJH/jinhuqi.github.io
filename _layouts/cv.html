@@ -1,0 +1,108 @@
+---
+layout: base
+---
+
+<article class="cv">
+  <div class="cv-sheet">
+    <header class="cv-heading">
+      <div class="cv-line">
+        <h1>{{ site.author.name }} <span lang="zh-Hans">{{ site.author.chinese_name }}</span></h1>
+        <a class="primary cv-download" href="{{ page.download | relative_url }}" download>{% include icon.html name="download" %} Download PDF</a>
+        <span class="print-only">Curriculum Vitae · {{ page.updated | date: "%B %Y" }}</span>
+      </div>
+      <p class="cv-role">{% include phd-year.html as_of=page.updated %} · {{ site.author.employer }}</p>
+      <div class="cv-contact">
+        <a href="mailto:{{ site.author.academic_email }}">{{ site.author.academic_email }}</a>
+        <a href="{{ '/' | relative_url }}">Homepage</a>
+        <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
+        <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+        <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>
+      </div>
+      <div class="cv-summary">{{ content }}</div>
+    </header>
+
+    <section>
+      <h2>Education</h2>
+      {% for course in page.education %}
+        <div class="cv-entry">
+          <div class="cv-line">
+            <h3>{{ course.school }}</h3>
+            <span class="dates">{{ course.dates }}</span>
+          </div>
+          <p>{{ course.degree }}</p>
+        </div>
+      {% endfor %}
+    </section>
+
+    {% assign sections = "research,industry" | split: "," %}
+    {% for area in sections %}
+      <section id="{{ area }}">
+        <h2>{{ area | capitalize }} Experience</h2>
+        {% for job in page[area] %}
+          <div class="cv-entry">
+            <div class="cv-line">
+              <h3>
+                {% if job.institution == 'Tencent Hunyuan' %}<img src="{{ '/assets/art/hunyuan.svg' | relative_url }}" width="19" height="19" alt="">{% endif %}
+                {{ job.institution }} <span>· {{ job.role }}</span>
+              </h3>
+              <span class="dates">{{ job.dates }}</span>
+            </div>
+            {% if job.previous_role %}
+              <div class="cv-line previous-role">
+                <span>{{ job.previous_role | escape }}</span>
+                <span class="dates">{{ job.previous_dates }}</span>
+              </div>
+            {% endif %}
+            {% if job.description %}<p>{{ job.description }}</p>{% endif %}
+            {% if job.contributions %}
+              <ul>{% for result in job.contributions %}<li>{{ result }}</li>{% endfor %}</ul>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </section>
+    {% endfor %}
+  </div>
+
+  <div class="cv-sheet">
+    <section class="cv-papers">
+      <div class="cv-line">
+        <h2>Selected Publications &amp; Preprints</h2>
+        <a class="text-link" href="{{ '/publications/' | relative_url }}">Full list {% include icon.html name="right" %}</a>
+      </div>
+      {% for entry in page.papers %}
+        {% assign path = entry.id | prepend: '/publication/' %}
+        {% assign work = site.publications | where: 'permalink', path | first %}
+        <div class="cv-paper">
+          <div class="cv-venue">
+            {{ work.venue_short | escape | replace: " · ", "<br>" }}
+            {% if work.award %}<span>{{ work.award }}</span>{% endif %}
+          </div>
+          <div>
+            <h3><a href="{{ work.paperurl | default: work.doi | default: work.arxiv }}">{{ work.title | escape }}</a></h3>
+            <p>{{ entry.authors | default: work.authors | escape | replace: '**Jinhu Qi**', '<strong>Jinhu Qi</strong>' }}{% if work.contribution %} <em>· Joint first author</em>{% endif %}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </section>
+
+    <section class="cv-honors">
+      <h2>Honors &amp; Funding</h2>
+      {% for honor in page.honors %}
+        <div class="cv-line"><span>{{ honor.name }}</span><span class="dates">{{ honor.date }}</span></div>
+      {% endfor %}
+    </section>
+
+    <section class="cv-compact">
+      <h2>Teaching &amp; Academic Service</h2>
+      <p><strong>Reviewer</strong> · ICML, ICLR, ACL, EMNLP, KDD and AAAI.</p>
+      <p><strong>Teaching assistant</strong> · CUHK: CSCI 2720 and CSCI 3310 (2025–26). USC: DSCI/ISE 559 and ISE 535 (2022–23).</p>
+      <p><strong>Talks</strong> · Agent4IR Workshop at KDD 2026 (oral) and CUHK CSE Annual Ph.D. Research Presentation.</p>
+    </section>
+    <section class="cv-compact">
+      <h2>Technical Skills</h2>
+      <p><strong>Modeling &amp; evaluation</strong> · PyTorch, Transformers, PEFT, SFT, ORPO, DPO, vLLM, retrieval and agent evaluation.</p>
+      <p><strong>Engineering</strong> · Python, C++, SQL, R, Bash, Docker, Git, Linux, CUDA, AWS and multi-GPU training.</p>
+    </section>
+    <p class="cv-updated">Updated {{ page.updated | date: "%B %Y" }}</p>
+  </div>
+</article>

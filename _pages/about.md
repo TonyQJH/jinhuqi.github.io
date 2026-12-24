@@ -7,4 +7,4 @@ redirect_from:
   - /about.html
 ---
 
-I study **reliable LLM agents** in the MISC Lab, advised by [Prof. Irwin King](https://www.cse.cuhk.edu.hk/irwin.king/). My research asks how agents can follow instructions buried in long conversations, reconcile conflicting memories, and check their plans before acting.
+I study **reliable LLM agents** in the [MISC Lab]({{ site.author.lab }}), advised by [Prof. Irwin King]({{ site.author.advisor }}). I’m interested in how agents resolve conflicting memories, follow instructions in long conversations, and verify plans before acting.

@@ -63,7 +63,7 @@ Two findings shape my agenda. Across 15 frontier agents the best full-plan rate 
 
 **Verified tasks are training data.** In [EviPath]({{ '/portfolio/portfolio-evipath/' | relative_url }}) (KDD 2026, Oral) we work backwards from supporting evidence to reconstruct a sequence of actions an agent can execute. This gives small models examples to learn from even when they rarely discover a correct sequence on their own. Training on 265,000 such trajectories improved an 8B model’s exact match score by **14.7 percentage points** on multi-hop question answering.
 
-**The failure modes are real, not academic.** As Research Lead at AgentecFusion I harden a production trip-planning agent against exactly these problems: three-layer defences against fabricated flights, chain-integrity validation asserting that outbound legs reach the destination and return legs the origin, structured error contracts so the agent surfaces typed failures rather than inventing results, and per-request trace correlation across 23 instrumented stages. TREK's evaluation dimensions were not derived from the literature. They came from production incidents.
+**Production failures shaped the benchmark.** As part-time Research Lead and Technical Director at AgentecFusion from March to September 2026, I worked on a travel agent that sometimes proposed nonexistent flights or return routes that stopped short of home. Those incidents informed the checks we built into TREK. I now advise the company.
 
 ## Agenda
 

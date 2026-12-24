@@ -8,9 +8,12 @@ layout: base
     <a class="back text-link" href="{{ parent.url | relative_url }}">{% include icon.html name="right" %} {{ parent.title }}</a>
     <h1>{{ page.title | escape }}</h1>
     <p class="lede">
-      {% if page.venue %}{{ page.venue }} · {% endif %}{{ page.date | date: "%b %Y" }}
+      {% if page.forthcoming %}Accepted for presentation at {% endif %}
+      {% if page.venue_url %}<a href="{{ page.venue_url }}">{{ page.venue }}</a> · {% elsif page.venue %}{{ page.venue }} · {% endif %}
+      {{ page.presentation_date | default: page.date | date: "%b %Y" }}
       {% if page.location %} · {{ page.location }}{% endif %}
     </p>
+    {% if page.award == "Best Paper Award" %}<p class="distinction">Selected for the workshop’s {{ page.award }}</p>{% endif %}
     {% if page.collection == 'publications' %}
       <p class="authors">{{ page.authors | escape | replace: '**Jinhu Qi**', '<strong>Jinhu Qi</strong>' }}</p>
       {% if page.contribution %}<p class="muted small">{{ page.contribution }}</p>{% endif %}

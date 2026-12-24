@@ -11,7 +11,7 @@
     try { theme = localStorage.getItem('jq-theme'); } catch {}
     root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
-  {% capture page_title %}{% if page.url == '/' %}{{ site.author.name }} · LLM Agents at CUHK{% else %}{{ page.title }} · {{ site.author.name }}{% endif %}{% endcapture %}
+  {% capture page_title %}{% if page.url == '/' %}{{ site.author.name }} ({{ site.author.chinese_name }}) · LLM Agents at CUHK{% else %}{{ page.title }} · {{ site.author.name }}{% endif %}{% endcapture %}
   {% assign desc = page.description | default: page.summary | default: page.excerpt | default: page.lede | default: site.description | strip_html | strip_newlines | truncate: 180 | escape %}
   {% comment %}Both deployments recommend the short URL; local navigation always respects baseurl.{% endcomment %}
   {% assign canonical = page.url | absolute_url %}
@@ -34,11 +34,15 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": {{ site.author.name | jsonify }},
-      "alternateName": {{ site.author.chinese_name | jsonify }},
+      "givenName": "Jinhu",
+      "familyName": "Qi",
+      "alternateName": [{{ site.author.chinese_name | jsonify }}, "jinhuqi"],
+      "jobTitle": "Ph.D. student in Computer Science and Engineering",
+      "description": {{ site.author.bio | jsonify }},
       "url": {{ canonical | jsonify }},
       "image": {{ '/images/' | append: site.author.avatar | absolute_url | jsonify }},
       "affiliation": {"@type": "CollegeOrUniversity", "name": {{ site.author.employer | jsonify }}},
-      "sameAs": [{{ site.author.googlescholar | jsonify }}, "https://github.com/{{ site.author.github }}", "https://www.linkedin.com/in/{{ site.author.linkedin }}/"]
+      "sameAs": [{{ site.author.lab | jsonify }}, {{ site.author.googlescholar | jsonify }}, "https://github.com/{{ site.author.github }}", "https://www.linkedin.com/in/{{ site.author.linkedin }}/"]
     }
   </script>
   {% elsif page.collection == 'publications' %}
@@ -47,7 +51,7 @@
   {% for author in authors %}<meta name="citation_author" content="{{ author | escape }}">
   {% endfor %}
   <meta name="citation_publication_date" content="{{ page.date | date: '%Y' }}">
-  {% if page.category == 'conferences' %}<meta name="citation_conference_title" content="{{ page.venue | split: ' — ' | first | escape }}">{% endif %}
+  {% if page.category == 'conferences' and page.forthcoming != true %}<meta name="citation_conference_title" content="{{ page.venue | split: ' — ' | first | escape }}">{% endif %}
   {% if page.category == 'manuscripts' %}<meta name="citation_journal_title" content="{{ page.venue | split: ', ' | first | escape }}">{% endif %}
   {% if page.arxiv %}<meta name="citation_arxiv_id" content="{{ page.arxiv | split: '/' | last }}">{% endif %}
   {% if page.doi contains 'doi.org/' %}<meta name="citation_doi" content="{{ page.doi | split: 'doi.org/' | last }}">{% endif %}
@@ -57,6 +61,7 @@
   <link rel="preload" as="font" href="{{ '/assets/fonts/newsreader.woff2' | relative_url }}" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   {% if page.url == '/' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">{% endif %}
+  {% if page.url == '/cv/' %}<link rel="stylesheet" href="{{ '/assets/css/cv.css' | relative_url }}">{% endif %}
   <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
   {% feed_meta %}
 </head>

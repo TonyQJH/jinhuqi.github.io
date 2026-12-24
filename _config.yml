@@ -11,7 +11,7 @@ locale                   : "en-US"
 title                    : "Jinhu Qi"
 title_separator          : "-"
 name                     : &name "Jinhu Qi"
-description              : &description "Jinhu Qi (齐金虎), Ph.D. student at The Chinese University of Hong Kong. Research on reliable LLM agents, conversational memory and verifiable planning."
+description              : &description "Jinhu Qi (齐金虎) is a Ph.D. student at The Chinese University of Hong Kong (CUHK) studying LLM agents, conversational memory and verifiable planning."
 url                      : https://tonyqjh.github.io
 baseurl                  : "/jinhuqi.github.io"
 repository               : "https://github.com/TonyQJH/jinhuqi.github.io"
@@ -25,8 +25,12 @@ author:
   name             : "Jinhu Qi"
   chinese_name     : "齐金虎"
   academic_email   : "jhqi25@cse.cuhk.edu.hk"
+  phd_start        : 2025-09-01
+  lab              : "https://misc-lab.cse.cuhk.edu.hk/sciencex_teams/jinhu-qi/"
+  advisor          : "https://www.cse.cuhk.edu.hk/irwin.king/"
+  hunyuan          : "https://hy.tencent.com/"
   pronouns         : # example: "she/her"  
-  bio              : "Ph.D. student in Computer Science and Engineering at CUHK, advised by Prof. Irwin King. I build the infrastructure that makes long-context, long-horizon LLM agents reliable: context compilation, verifiable planning evaluation, and the harnesses in between."
+  bio              : "Ph.D. student in Computer Science and Engineering at CUHK since September 2025, advised by Prof. Irwin King. I study memory, reasoning and planning in language agents."
   location         : "Hong Kong SAR"
   employer         : "The Chinese University of Hong Kong"
   uri              : # URL

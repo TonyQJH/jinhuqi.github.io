@@ -1,0 +1,8 @@
+{%- assign as_of = include.as_of | default: site.time -%}
+{%- assign start_year = site.author.phd_start | date: "%Y" -%}
+{%- assign start_month = site.author.phd_start | date: "%m" -%}
+{%- assign current_month = as_of | date: "%m" -%}
+{%- assign years = as_of | date: "%Y" | minus: start_year -%}
+{%- if current_month < start_month -%}{% assign years = years | minus: 1 %}{%- endif -%}
+{%- assign ordinals = "First,Second,Third,Fourth,Fifth,Sixth" | split: "," -%}
+{%- if years >= 0 and years < ordinals.size -%}{{ ordinals[years] }}-year {% endif -%}Ph.D. student

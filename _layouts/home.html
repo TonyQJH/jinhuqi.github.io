@@ -10,11 +10,15 @@ layout: base
       </div>
       <h1 id="name">{{ site.author.name }} <span lang="zh-Hans">{{ site.author.chinese_name }}</span></h1>
       <div class="affiliation">
-        <p>Ph.D. Student in Computer Science &amp; Engineering</p>
+        <p>{% include phd-year.html %} in <abbr title="Computer Science and Engineering">CSE</abbr></p>
         <a href="https://www.cuhk.edu.hk/english/">{{ site.author.employer }}</a>
       </div>
     </div>
     <div class="bio">{{ content }}</div>
+    <div class="appointments">
+      <a href="{{ site.author.hunyuan }}"><img width="19" height="19" src="{{ '/assets/art/hunyuan.svg' | relative_url }}" alt="">Intern at Tencent Hunyuan</a>
+      <a href="{{ '/cv/' | relative_url }}#industry">Advisor at AgentecFusion</a>
+    </div>
     <div class="social">
       <a class="primary" aria-label="Email" href="mailto:{{ site.author.academic_email }}">{% include icon.html name="mail" %} <span>Email</span></a>
       <a href="{{ site.author.googlescholar | escape }}">{% include icon.html name="scholar" %} Google Scholar</a>
@@ -46,6 +50,7 @@ layout: base
   </section>
 
   <aside>
+    {% include citations.html %}
     <section aria-labelledby="news">
       <div class="section-heading"><h2 id="news">News</h2></div>
       <ol class="timeline">

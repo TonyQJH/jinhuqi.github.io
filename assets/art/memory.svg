@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 126" fill="none">
+  <defs>
+    <linearGradient id="page" x2="1" y2="1">
+      <stop stop-color="#fafbff"/><stop offset="1" stop-color="#dee9ff"/>
+    </linearGradient>
+    <pattern id="grid" width="11" height="11" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="3" r=".65" fill="#adc6f1"/>
+    </pattern>
+    <path id="wave" d="M-5 64C10 64 20 30 48 30S101 96 128 96s26-32 53-32"/>
+    <g id="trace">
+      <g stroke-width=".9" opacity=".45">
+        <use href="#wave" y="-12"/><use href="#wave" y="-8"/><use href="#wave" y="-4"/>
+        <use href="#wave" y="4"/><use href="#wave" y="8"/><use href="#wave" y="12"/>
+      </g>
+      <use href="#wave" stroke-width="2.3"/>
+    </g>
+  </defs>
+  <path fill="url(#page)" d="M0 0h176v126H0z"/>
+  <path fill="url(#grid)" d="M0 0h176v126H0z"/>
+  <path stroke="#869eca" stroke-dasharray="3 3" d="M48 8v110M128 8v110M12 63h152"/>
+  <use href="#trace" stroke="#305bf4"/>
+  <use href="#trace" transform="translate(0 126) scale(1 -1)" stroke="#168eaa"/>
+  <g stroke="white" stroke-width="2">
+    <g fill="#305bf4"><circle cx="48" cy="30" r="5"/><circle cx="128" cy="96" r="5"/></g>
+    <g fill="#168eaa"><circle cx="48" cy="96" r="5"/><circle cx="128" cy="30" r="5"/></g>
+    <circle cx="88" cy="63" r="6" fill="#142f76"/>
+  </g>
+</svg>

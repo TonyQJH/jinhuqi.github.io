@@ -1,0 +1,109 @@
+.cv {
+  max-width: 55rem;
+  margin-inline: auto;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.cv p, .cv ul { margin: .35rem 0 0; }
+.print-only { display: none; }
+.cv-line { display: flex; align-items: baseline; justify-content: space-between; gap: .2rem 1.5rem; }
+.cv-heading .cv-line { align-items: center; }
+.cv-heading h1 span {
+  font: 450 .43em/1.1 "Songti SC", STSong, "Noto Serif CJK SC", SimSun, serif;
+  letter-spacing: .055em;
+  color: var(--muted);
+  vertical-align: .16em;
+}
+.cv .cv-role { font-weight: 520; font-size: 1.065em; color: var(--ink); }
+.cv-contact { display: flex; flex-wrap: wrap; gap: .5em 1.45em; font-size: .93em; margin-top: .65em; }
+.cv-summary { max-width: 47rem; margin-top: 1.25em; font-size: 1.07em; }
+.cv section { margin-top: 2.6rem; }
+.cv-sheet h2 {
+  margin: 0 0 1.2rem;
+  font-size: clamp(1.85rem, 3vw, 2.2rem);
+  text-wrap: pretty;
+}
+.cv h3 { margin: 0; font-size: 1.05em; line-height: 1.45; font-weight: 635; }
+.cv h3 img { width: 1.15em; display: inline-block; vertical-align: -.21em; margin-right: .2em; }
+.cv h3 span { font-weight: 490; color: var(--text); }
+.cv-entry + .cv-entry { margin-top: 1.35rem; }
+.cv-entry p, .cv-entry ul { color: var(--text); font-size: .965em; }
+.dates { font-size: .88em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+.previous-role { font-weight: 500; margin-top: .2em; }
+.cv-papers .text-link { white-space: nowrap; }
+.cv-paper { display: grid; grid-template-columns: 21% 1fr; gap: 1.25rem; }
+.cv-paper + .cv-paper { padding-top: 1.25rem; border-top: 1px solid var(--rule); margin-top: 1.25rem; }
+.cv-venue { color: var(--blue); font-size: .89em; line-height: 1.45; font-weight: 610; }
+.cv-venue span { display: block; color: var(--oral); }
+.cv-paper h3 a { color: inherit; }
+.cv-paper h3 a:hover { color: var(--blue); }
+.cv-paper p { font-size: .91em; color: var(--muted); }
+.cv-honors .cv-line + .cv-line { margin-top: .5rem; }
+.cv .cv-updated { margin-top: 3em; font-size: .9em; color: var(--muted); }
+
+@media screen and (max-width: 44rem) {
+  .cv-line { flex-direction: column; }
+  .cv-heading .cv-line { align-items: start; gap: .75rem; }
+  .cv .cv-role { margin-top: 1em; }
+  .cv-contact a:first-child { width: 100%; }
+  .cv-contact { column-gap: 1em; }
+  .cv-paper { display: block; }
+  .cv-papers .cv-line { margin-bottom: 1rem; }
+  .cv-papers h2 { margin-bottom: 0; }
+  .cv-venue { margin-bottom: .4rem; }
+  .cv-venue span { display: inline-block; margin-left: .6em; }
+}
+
+@page {
+  size: A4;
+  margin: 13mm 15.5mm 15mm;
+  @bottom-left {
+    content: "Jinhu Qi   ·   Curriculum Vitae";
+    font: 8.5pt Inter, sans-serif;
+    color: #56647b;
+  }
+  @bottom-right {
+    content: counter(page) "  /  " counter(pages);
+    font: 8.5pt Inter, sans-serif;
+    color: #56647b;
+  }
+}
+@media print {
+  html, body { display: block; min-height: 0; background: white; print-color-adjust: exact; }
+  .skip, .cv .cv-updated, .cv-download, .cv .icon, .cv h3 img { display: none; }
+  .cv { font-size: 10pt; line-height: 1.36; letter-spacing: -.008em; color: #25324a; }
+  .cv-sheet + .cv-sheet { break-before: page; }
+  .print-only { display: block; font-size: 9pt; color: var(--muted); }
+  .cv-heading h1 { font-size: 33pt; line-height: 1.08; }
+  .cv .cv-role { font-size: 11pt; margin: 3pt 0 0; }
+  .cv-line { gap: 7pt; }
+  .cv-contact { font-size: 9.5pt; margin-top: 4pt; }
+  .cv-summary { margin-top: 8pt; max-width: none; font-size: 10.3pt; }
+  .cv a { color: #1c47aa; }
+  .cv section { margin-top: 13pt; }
+  .cv-sheet h2 {
+    margin-bottom: 6pt;
+    padding-bottom: 2pt;
+    border-bottom: .55pt solid #c7d3ec;
+    color: #193e88;
+    font-size: 16.5pt;
+    line-height: 1.1;
+    letter-spacing: -.022em;
+  }
+  .cv h3 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.015em; }
+  .cv-entry, .cv-paper, .cv-line { break-inside: avoid; }
+  .cv-entry + .cv-entry { margin-top: 7pt; }
+  .cv-entry p, .cv-entry ul, .cv-compact p, .cv-honors { font-size: 9.65pt; }
+  .cv-entry p, .cv-entry ul, .cv li + li, .previous-role { margin-top: 2pt; }
+  .cv .dates { font-size: 9pt; }
+  .cv section.cv-papers { margin-top: 0; }
+  .cv-papers .cv-line { border-bottom: .55pt solid #c7d3ec; margin-bottom: 7pt; }
+  .cv-papers h2 { border: none; margin: 0; }
+  .cv-papers .text-link { font-size: 9pt; min-height: 0; }
+  .cv-paper { grid-template-columns: 99pt 1fr; gap: 12pt; }
+  .cv-paper + .cv-paper { padding: 0; border: none; margin-top: 7pt; }
+  .cv-paper h3 { font-size: 9.9pt; line-height: 1.25; }
+  .cv-paper p { margin-top: 1.5pt; font-size: 9.1pt; color: #45546d; }
+  .cv-venue { font-size: 8.95pt; color: #1c47aa; line-height: 1.32; }
+  .cv-honors .cv-line + .cv-line, .cv-compact p { margin-top: 2.5pt; }
+}
