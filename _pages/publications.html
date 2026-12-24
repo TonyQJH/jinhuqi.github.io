@@ -1,45 +1,42 @@
 ---
 layout: page
 title: "Publications"
-eyebrow: "Peer-reviewed and preprints"
-lede: "Ten papers, six as first author. Code and data are released wherever the venue and collaborators allow."
+description: "Papers by Jinhu Qi, with publication records, preprints, code and BibTeX citations."
 permalink: /publications/
 wide: true
 ---
 
-{% assign order = "preprints,conferences,manuscripts" | split: "," %}
-{% assign labels = "Preprints & Under Review,Conference Papers,Journal Articles" | split: "," %}
+<div class="library">
+  <div class="filters">
+    <div class="categories" role="group" aria-label="Publication type">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="conferences" aria-pressed="false" aria-label="Conferences and workshops">Conferences<span> &amp; workshops</span></button>
+      <button type="button" data-filter="manuscripts" aria-pressed="false">Journals</button>
+      <button type="button" data-filter="preprints" aria-pressed="false">Preprints</button>
+    </div>
+    <label class="search">
+      {% include icon.html name="search" %}
+      <input id="paper-query" type="search" aria-label="Search by title, author, venue or year" placeholder="Title, author, venue, year">
+    </label>
+  </div>
+  <div class="library-meta">
+    <span role="status" id="result-count">{{ site.publications.size }} works</span>
+    <a class="text-link" href="{{ site.author.googlescholar | escape }}">Google Scholar {% include icon.html name="external" %}</a>
+  </div>
 
-{% for cat in order %}
-  {% assign items = site.publications | where: "category", cat | sort: "date" | reverse %}
-  {% if items.size > 0 %}
-  <section class="pub-group">
-    <h2>{{ labels[forloop.index0] }}</h2>
-
-    {% for p in items %}
-    <article class="pub">
-      <div class="year">{{ p.date | date: "%Y" }}</div>
+  {% assign years = site.publications | sort: "date" | reverse | group_by_exp: "paper", "paper.date | date: '%Y'" %}
+  {% for year in years %}
+    <section class="year-group">
+      <h2>{{ year.name }}</h2>
       <div>
-        <h3 class="pub-title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
-        <p class="authors">{{ p.authors | replace: "**Jinhu Qi**", '<span class="me">Jinhu Qi</span>' | markdownify | remove: "<p>" | remove: "</p>" }}</p>
-        <div class="pub-meta">
-          <span class="venue{% if p.status %} plain{% endif %}">{{ p.venue_short }}</span>
-          {% if p.award %}<span class="badge-oral">{{ p.award }}</span>{% endif %}
-          {% if p.status %}<span class="small muted">{{ p.status }}</span>{% endif %}
-          <span class="pub-links">
-            {% if p.arxiv %}<a href="{{ p.arxiv }}">arXiv</a>{% endif %}
-            {% if p.doi %}<a href="{{ p.doi }}">DOI</a>{% endif %}
-            {% if p.code %}<a href="{{ p.code }}">Code</a>{% endif %}
-            <a href="{{ p.url | relative_url }}">Details</a>
-          </span>
-        </div>
+        {% for paper in year.items %}
+          {% include paper.html paper=paper %}
+        {% endfor %}
       </div>
-    </article>
-    {% endfor %}
-  </section>
-  {% endif %}
-{% endfor %}
-
-<p class="section-note">
-  Also on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.
-</p>
+    </section>
+  {% endfor %}
+  <div id="no-results" hidden>
+    <p>No papers match this search.</p>
+    <button type="button" class="text-link">Clear search and filters {% include icon.html name="right" %}</button>
+  </div>
+</div>

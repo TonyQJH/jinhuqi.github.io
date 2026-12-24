@@ -1,8 +1,7 @@
 ---
 layout: page
 title: "Projects"
-eyebrow: "Systems, benchmarks, and harnesses"
-lede: "The things I actually built. Newest first."
+lede: "Systems, datasets and benchmarks for studying how language agents use context and make decisions."
 permalink: /projects/
 redirect_from:
   - /portfolio/
@@ -15,35 +14,22 @@ wide: true
 <div class="projects">
 {% for item in current %}
   <article class="project">
-    <div class="project-top">
-      <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
-      <span class="when">{{ item.date | date: "%b %Y" }}</span>
-    </div>
+    {% if item.art %}<img src="{{ '/assets/art/' | append: item.art | relative_url }}" alt="" width="176" height="126">{% endif %}
+    <div class="eyebrow">{{ item.date | date: "%b %Y" }} · {{ item.tags | first }}</div>
+    <h2><a href="{{ item.url | relative_url }}">{{ item.title }} {% include icon.html name="right" %}</a></h2>
     <p>{{ item.summary }}</p>
-    <div class="tags">
-      {% for t in item.tags %}<span class="tag{% if forloop.last %} key{% endif %}">{{ t }}</span>{% endfor %}
-    </div>
   </article>
 {% endfor %}
 </div>
 
 {% if earlier.size > 0 %}
-<p class="section-note">
-  Earlier work — domain RAG and post-training, from before my Ph.D. Kept for the record.
-</p>
-
-<div class="projects">
+<h2>Earlier work</h2>
+<ul class="entries">
 {% for item in earlier %}
-  <article class="project">
-    <div class="project-top">
-      <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
-      <span class="when">{{ item.date | date: "%b %Y" }}</span>
-    </div>
-    <p>{{ item.summary }}</p>
-    <div class="tags">
-      {% for t in item.tags %}<span class="tag">{{ t }}</span>{% endfor %}
-    </div>
-  </article>
+  <li>
+    <p class="entry-title"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></p>
+    <p class="entry-meta">{{ item.date | date: "%b %Y" }} · {{ item.summary }}</p>
+  </li>
 {% endfor %}
-</div>
+</ul>
 {% endif %}

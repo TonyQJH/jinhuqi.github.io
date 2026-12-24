@@ -3,7 +3,8 @@ title: "HAAF: Beyond Benchmark Islands"
 collection: portfolio
 date: 2026-06-01
 featured: true
-summary: "Trustworthiness measured as a five-property profile over a scenario manifold rather than an isolated benchmark: 13 models, 2,600 trajectories, and a closed red-team → blue-team → re-evaluation loop."
+art: haaf.svg
+summary: "HAAF evaluates how 13 agent systems behave across a range of scenarios, tracking reliability, robustness, safety, social norms and operational integrity."
 tags:
   - "Evaluation"
   - "Red-teaming"

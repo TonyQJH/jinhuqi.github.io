@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 126" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2=".65" y2="1">
+      <stop stop-color="#fffaf4"/><stop offset="1" stop-color="#ffe6d4"/>
+    </linearGradient>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r=".65" fill="#efb496"/>
+    </pattern>
+    <g id="cube" stroke-width="1.1" stroke-linejoin="round">
+      <path d="M-40-22 0-44l40 22v44L0 44l-40-22Zm0 0L0 0l40-22M0 0v44"/>
+      <path d="M-40 22 0 0l40 22M0-44V0" stroke-dasharray="3 3" opacity=".5"/>
+    </g>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h176v126H0z"/>
+  <path fill="url(#dots)" d="M0 0h176v126H0z"/>
+  <g stroke="#df712d">
+    <use href="#cube" x="76" y="67" opacity=".3"/>
+    <use href="#cube" x="82" y="65" opacity=".5"/>
+    <use href="#cube" x="88" y="63" opacity=".65"/>
+    <use href="#cube" x="94" y="61" opacity=".8"/>
+    <use href="#cube" x="100" y="59"/>
+    <path d="m60 37 40 22v44L60 81z" fill="#ffb063" fill-opacity=".27"/>
+    <path d="m100 59 40-22v44l-40 22z" fill="#f68540" fill-opacity=".36"/>
+    <path d="m24 94 127-70M28 20l132 73" stroke-dasharray="3 4"/>
+  </g>
+  <g fill="#de6225">
+    <circle cx="60" cy="37" r="2.5"/><circle cx="100" cy="59" r="3"/><circle cx="140" cy="37" r="2.5"/>
+    <circle cx="100" cy="103" r="2.5"/><circle cx="140" cy="81" r="2.5"/>
+  </g>
+</svg>

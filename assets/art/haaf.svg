@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-88 0 352 126" fill="none">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#fff7f8"/><stop offset="1" stop-color="#fadfe9"/>
+    </linearGradient>
+    <path id="pentagon" d="M0-50 47.55-15.45 29.39 40.45H-29.39L-47.55-15.45Z"/>
+    <g id="set">
+      <use href="#pentagon"/>
+      <use href="#pentagon" transform="scale(.84) rotate(9)"/>
+      <use href="#pentagon" transform="scale(.70) rotate(18)"/>
+      <use href="#pentagon" transform="scale(.58) rotate(27)"/>
+      <use href="#pentagon" transform="scale(.48) rotate(36)"/>
+    </g>
+  </defs>
+  <path fill="url(#bg)" d="M-88 0h352v126H-88z"/>
+  <g stroke="#bd386a" transform="translate(88 66)">
+    <circle r="54" stroke-dasharray="1 4"/>
+    <use href="#set"/>
+    <use href="#set" transform="rotate(24)" opacity=".55"/>
+    <use href="#set" transform="rotate(48)" opacity=".35"/>
+    <use href="#pentagon" transform="scale(.31) rotate(45)" fill="#d34e82" fill-opacity=".5"/>
+    <path d="M-176 0H176M0-65V60" opacity=".35" stroke-dasharray="3 3"/>
+    <g stroke-width=".4" opacity=".18">
+      <use href="#set" transform="translate(-157 0) scale(1.9) rotate(-16)"/>
+      <use href="#set" transform="translate(157 0) scale(1.9) rotate(16)"/>
+    </g>
+  </g>
+</svg>

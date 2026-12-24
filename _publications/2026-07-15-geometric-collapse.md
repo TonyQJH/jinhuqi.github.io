@@ -2,11 +2,13 @@
 title: "Geometric Collapse: When Vision Models Fail to Verify Physical Causality"
 collection: publications
 category: conferences
+selected: 4
+art: geometric.svg
 permalink: /publication/2026-07-15-geometric-collapse
 excerpt: 'Scaling and self-supervision improve dense-prediction accuracy without producing reliable inference-time physical verification.'
 date: 2026-07-15
 venue: 'International Conference on Machine Learning (ICML 2026)'
-paperurl: 'https://arxiv.org/abs/2607.06871'
+paperurl: 'https://icml.cc/virtual/2026/poster/63395'
 citation: 'Wentao Zhang, <b>Jinhu Qi</b>, Weiqiang Jin, Yifei Zhang, Chan-Tong Lam, Irwin King. (2026). "Geometric Collapse: When Vision Models Fail to Verify Physical Causality." <i>ICML 2026</i>.'
 authors: "Wentao Zhang, **Jinhu Qi**, Weiqiang Jin, Yifei Zhang, Chan-Tong Lam, Irwin King"
 venue_short: "ICML 2026"

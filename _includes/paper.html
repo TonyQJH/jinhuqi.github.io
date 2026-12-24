@@ -1,0 +1,15 @@
+{% assign p = include.paper %}
+<article class="paper{% if include.featured %} featured{% endif %}" data-category="{{ p.category }}">
+  {% if include.featured and p.art %}
+    <img class="paper-art" src="{{ '/assets/art/' | append: p.art | relative_url }}" alt="" width="176" height="126" loading="lazy">
+  {% endif %}
+  <div class="paper-body">
+    <div class="venue{% if p.category == 'preprints' %} preprint{% endif %}">
+      {{ p.venue_short | escape }}{% if p.award %}<span class="award">{{ p.award }}</span>{% endif %}
+    </div>
+    <h3><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h3>
+    <p class="authors">{{ p.authors | escape | replace: '**Jinhu Qi**', '<strong>Jinhu Qi</strong>' }}</p>
+    {% if p.contribution %}<p class="muted small">{{ p.contribution }}</p>{% endif %}
+    {% include paper-links.html paper=p compact=include.featured %}
+  </div>
+</article>

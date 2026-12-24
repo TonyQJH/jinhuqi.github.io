@@ -1,69 +1,105 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  {% assign page_title = page.title | default: site.title %}
-  {% if page.url == '/' %}
-    <title>{{ site.author.name }}</title>
-  {% else %}
-    <title>{{ page_title }} · {{ site.author.name }}</title>
-  {% endif %}
-
-  {% assign desc = page.description | default: page.excerpt | default: site.description %}
-  <meta name="description" content="{{ desc | strip_html | strip_newlines | truncate: 180 }}">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    let theme;
+    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  {% capture page_title %}{% if page.url == '/' %}{{ site.author.name }} · LLM Agents at CUHK{% else %}{{ page.title }} · {{ site.author.name }}{% endif %}{% endcapture %}
+  {% assign desc = page.description | default: page.summary | default: page.excerpt | default: page.lede | default: site.description | strip_html | strip_newlines | truncate: 180 | escape %}
+  {% comment %}Both deployments recommend the short URL; local navigation always respects baseurl.{% endcomment %}
+  {% assign canonical = page.url | absolute_url %}
+  {% if jekyll.environment == "production" %}{% assign canonical = site.url | append: page.url %}{% endif %}
+  <title>{{ page_title | escape }}</title>
+  <meta name="description" content="{{ desc }}">
   <meta name="author" content="{{ site.author.name }}">
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
-
+  <link rel="canonical" href="{{ canonical }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.author.name }}">
-  <meta property="og:title" content="{{ page_title }}">
-  <meta property="og:description" content="{{ desc | strip_html | strip_newlines | truncate: 180 }}">
-  <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta name="twitter:card" content="summary">
-
-  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ desc }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ '/assets/art/share.jpg' | absolute_url }}">
+  <meta property="og:image:alt" content="Jinhu Qi, Ph.D. student at CUHK">
+  <meta name="twitter:card" content="summary_large_image">
+  {% if page.url == '/' %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": {{ site.author.name | jsonify }},
+      "alternateName": {{ site.author.chinese_name | jsonify }},
+      "url": {{ canonical | jsonify }},
+      "image": {{ '/images/' | append: site.author.avatar | absolute_url | jsonify }},
+      "affiliation": {"@type": "CollegeOrUniversity", "name": {{ site.author.employer | jsonify }}},
+      "sameAs": [{{ site.author.googlescholar | jsonify }}, "https://github.com/{{ site.author.github }}", "https://www.linkedin.com/in/{{ site.author.linkedin }}/"]
+    }
+  </script>
+  {% elsif page.collection == 'publications' %}
+  <meta name="citation_title" content="{{ page.title | escape }}">
+  {% assign authors = page.authors | remove: '**' | split: ', ' %}
+  {% for author in authors %}<meta name="citation_author" content="{{ author | escape }}">
+  {% endfor %}
+  <meta name="citation_publication_date" content="{{ page.date | date: '%Y' }}">
+  {% if page.category == 'conferences' %}<meta name="citation_conference_title" content="{{ page.venue | split: ' — ' | first | escape }}">{% endif %}
+  {% if page.category == 'manuscripts' %}<meta name="citation_journal_title" content="{{ page.venue | split: ', ' | first | escape }}">{% endif %}
+  {% if page.arxiv %}<meta name="citation_arxiv_id" content="{{ page.arxiv | split: '/' | last }}">{% endif %}
+  {% if page.doi contains 'doi.org/' %}<meta name="citation_doi" content="{{ page.doi | split: 'doi.org/' | last }}">{% endif %}
+  {% endif %}
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/art/jq.svg' | relative_url }}">
+  <link rel="preload" as="font" href="{{ '/assets/fonts/inter.woff2' | relative_url }}" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="{{ '/assets/fonts/newsreader.woff2' | relative_url }}" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  {% if page.url == '/' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">{% endif %}
+  <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
   {% feed_meta %}
 </head>
 <body>
-
+<a href="#main" class="skip">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
-    <nav class="site-nav">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/art/jq.svg' | relative_url }}" width="42" height="32" alt="">
+      {{ site.author.name }}
+    </a>
+    <nav class="site-nav" id="navigation" aria-label="Main">
       {% for item in site.data.navigation.main %}
-        {% assign item_path = item.url | remove_first: site.baseurl %}
-        {% assign is_active = false %}
-        {% if item_path == '/' %}
-          {% if page.url == '/' %}{% assign is_active = true %}{% endif %}
-        {% elsif page.url contains item_path %}
-          {% assign is_active = true %}
-        {% endif %}
-        <a href="{{ item.url | relative_url }}"{% if is_active %} class="is-active"{% endif %}>{{ item.title }}</a>
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.collection and page.collection == item.collection %} aria-current="location"{% endif %}>{{ item.title }}</a>
       {% endfor %}
     </nav>
-  </div>
-</header>
-
-<main>
-  <div class="wrap">
-    {{ content }}
-  </div>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div>© {{ site.time | date: '%Y' }} {{ site.author.name }}</div>
-    <div>
-      <a href="mailto:{{ site.author.email }}">Email</a> ·
-      <a href="https://github.com/{{ site.author.github }}">GitHub</a> ·
-      <a href="{{ site.author.googlescholar }}">Scholar</a> ·
-      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>
+    <div class="tools">
+      <a class="cv-link" href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>
+        {% include icon.html name="paper" %} CV
+      </a>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+        {% include icon.html name="moon" %}{% include icon.html name="sun" %}
+      </button>
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+        {% include icon.html name="menu" %}{% include icon.html name="close" %}
+      </button>
     </div>
   </div>
+</header>
+<main id="main" class="wrap{% if page.url == '/' %} home{% endif %}" tabindex="-1">
+  {{ content }}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© {{ site.time | date: '%Y' }} {{ site.author.name }}</span>
+    <div class="footer-links">
+      <a href="mailto:{{ site.author.academic_email }}">{{ site.author.academic_email }}</a>
+      <a href="{{ site.author.googlescholar | escape }}">Scholar</a>
+      <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>
+    </div>
+    <a href="#top" class="icon-button" aria-label="Back to top">{% include icon.html name="up" %}</a>
+  </div>
 </footer>
-
 </body>
 </html>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-88 0 352 126" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#f5f9ff"/><stop offset="1" stop-color="#deeaff"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2=".7">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#b1cbff"/>
+    </linearGradient>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r=".7" fill="#a5bffb"/>
+    </pattern>
+    <g id="layer" stroke-linejoin="round">
+      <path d="M32 41v5l56 28 56-28v-5" fill="#386bf0" stroke="#3b6ff0"/>
+      <path d="M32 41v5l56 28v-5" fill="#8aafff"/>
+      <path d="m32 41 56-28 56 28-56 28z" fill="url(#glass)" stroke="#5486fc"/>
+      <path d="m33 41 55 27.5L143 41" stroke="#fff"/>
+    </g>
+  </defs>
+  <path fill="url(#bg)" d="M-88 0h352v126H-88z"/>
+  <path fill="url(#dots)" d="M-88 0h352v126H-88z"/>
+  <path stroke="#b2cafa" d="M-88 85 14 32-58-5M-88 42 14 95l-64 33M264 85 162 32l72-37M264 42 162 95l64 33"/>
+  <path stroke="#8eadfa" stroke-dasharray="2 3" d="M14 32 88 69l74-37M14 95l74-37 74 37M32 40v46m112-46v46M88 9v110"/>
+  <use href="#layer" y="38"/>
+  <path stroke="#3875ff" stroke-width="1.4" d="m46 80 42 21 42-21"/>
+  <use href="#layer" y="19"/>
+  <path stroke="#4678f7" stroke-width="2" stroke-dasharray="4 2" d="m44 60 44 22 44-22"/>
+  <use href="#layer"/>
+  <g transform="matrix(1 .5 -1 .5 88 13)">
+    <rect x="7" y="7" width="17" height="17" rx="1.5" fill="#2d60e8"/>
+    <path d="M28 10h20M28 16h14M28 22h20M7 31h30M7 37h40M7 43h24" stroke="#5887f7" stroke-width="2.7"/>
+    <path d="m10 15 4 4 7-8" stroke="#fff" stroke-width="2"/>
+  </g>
+  <g fill="#3368f5">
+    <circle cx="14" cy="32" r="2"/><circle cx="162" cy="32" r="2"/><circle cx="14" cy="95" r="2"/><circle cx="162" cy="95" r="2"/>
+  </g>
+</svg>

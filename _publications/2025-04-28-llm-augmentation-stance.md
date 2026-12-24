@@ -8,7 +8,10 @@ date: 2025-04-28
 venue: 'The Web Conference (WWW 2025), Companion Proceedings'
 citation: 'Eun Cheol Choi, Ashwin Balasubramanian, <b>Jinhu Qi</b>, Emilio Ferrara. (2025). "Limited Effectiveness of LLM-based Data Augmentation for COVID-19 Misinformation Stance Detection." <i>Companion Proceedings of the ACM Web Conference 2025</i>.'
 authors: "Eun Cheol Choi, Ashwin Balasubramanian, **Jinhu Qi**, Emilio Ferrara"
-venue_short: "WWW 2025"
+venue_short: "WWW 2025 Companion"
+doi: "https://doi.org/10.1145/3701716.3715521"
+arxiv: "https://arxiv.org/abs/2503.02328"
+code: "https://github.com/EunCheolChoi0123/web25-short-aug-mis"
 ---
 
 LLM-generated data augmentation is widely assumed to help low-resource classification. We tested that assumption on stance detection over COVID-19 misinformation and found that it largely does not hold — a negative result worth reporting precisely because the technique is so often adopted without measurement.

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-88 0 352 126" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#f8f6ff"/><stop offset="1" stop-color="#e9e2ff"/>
+    </linearGradient>
+    <linearGradient id="ink">
+      <stop stop-color="#9d7bf9"/><stop offset="1" stop-color="#5833d6"/>
+    </linearGradient>
+    <g id="traces">
+      <path d="M-90 38Q-47 103-8 105C58 108 28-16 86 29s42 73 106 28 57-33 84-21M-89 79Q-44 19-8 17C56 14 32 99 87 65s44-48 103-44 36 88 82 77M-90 24Q-18 59 11 67C78 86 49 142 118 83s44-32 70-19 38 10 89-33M45-5C41 45 63 28 93 60s31 65 85 65 50-83 98-57"/>
+    </g>
+    <g id="vertex" fill="#7345e7">
+      <circle r="11" opacity=".15"/><circle r="5.4" stroke="white" stroke-width="2"/>
+    </g>
+  </defs>
+  <path fill="url(#bg)" d="M-88 0h352v126H-88z"/>
+  <g stroke="#8462da" stroke-width=".75" opacity=".26">
+    <use href="#traces" y="-6"/><use href="#traces" y="-3"/><use href="#traces"/>
+    <use href="#traces" y="3"/><use href="#traces" y="6"/>
+  </g>
+  <path d="M24 78 56 91 89 24 124 92 151 38M24 78 43 31 95 67l40-39 16 10M24 78l32 13 39-24 29 25" stroke="#936df9" stroke-dasharray="3 3"/>
+  <g fill="#fff" stroke="#a688f3" stroke-width="1.5">
+    <circle cx="56" cy="91" r="3.5"/><circle cx="89" cy="24" r="3.5"/><circle cx="124" cy="92" r="3.5"/>
+    <circle cx="43" cy="31" r="3.5"/><circle cx="135" cy="28" r="3.5"/>
+  </g>
+  <path d="M24 78C33 46 43 42 60 45S83 80 95 67s28-31 56-29" stroke="url(#ink)" stroke-width="2.6"/>
+  <use href="#vertex" x="24" y="78"/><use href="#vertex" x="60" y="45"/>
+  <use href="#vertex" x="95" y="67"/><use href="#vertex" x="151" y="38"/>
+</svg>

@@ -17,4 +17,4 @@ By leveraging **Microsoft's prompt engineering techniques**, we automatically ge
 
 We also built two retrieval engines for the knowledge graph: **logical chain retrieval** and **multi-node brute-force retrieval**. A user survey of 100 participants revealed that **Graph-RAG**, when combined with the logical chain retrieval engine, resulted in a **60% higher user preference** than the baseline LLM.
 
-Our research shows that integrating **knowledge graphs** with LLMs significantly reduces hallucinations and enhances user satisfaction by making the reasoning process more transparent. Moving forward, I plan to refine our knowledge graph construction and retrieval methods to further improve LLM performance across various domains. Paper will be coming [here]()!
+The knowledge graph let users inspect the relationships behind a recommendation rather than taking the generated answer on trust.

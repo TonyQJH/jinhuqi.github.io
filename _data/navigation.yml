@@ -1,19 +1,23 @@
 # Header navigation. Order here is the order on the site.
 main:
+  - title: "About"
+    url: /
+
   - title: "Research"
     url: /research/
 
   - title: "Publications"
     url: /publications/
+    collection: publications
 
   - title: "Projects"
     url: /projects/
+    collection: portfolio
 
   - title: "Talks"
     url: /talks/
+    collection: talks
 
   - title: "Teaching"
     url: /teaching/
-
-  - title: "CV"
-    url: /cv/
+    collection: teaching

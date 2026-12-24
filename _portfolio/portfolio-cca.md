@@ -1,9 +1,10 @@
 ---
 title: "CCA: Compiling Context Instead of Memorizing It"
 collection: portfolio
-date: 2026-07-01
+date: 2026-10-01
 featured: true
-summary: "Treats in-context learning as a compilation problem: raw context becomes a typed IR plus generated Python verifiers around a frozen model. Best overall pass rate on every base model tested on CL-bench, with no weight update."
+art: cca.svg
+summary: "CCA extracts rules and schemas from long documents, then generates Python checks to catch mistakes before an answer reaches the user."
 tags:
   - "Long context"
   - "Context learning"
@@ -13,7 +14,7 @@ tags:
 
 ![CCA: Compiling Context Instead of Memorizing It]({{ site.baseurl }}/images/cca_pipeline.png)
 
-**Long context · Context learning · Training-free harness** — under review at EMNLP 2026
+**Findings of EMNLP 2026** — [paper](https://aclanthology.org/2026.findings-emnlp.1123/) · [code and cached completions](https://github.com/TonyQJH/cca-emnlp2026)
 
 Modern LLMs are routinely deployed where a single conversation contains hundreds of thousands of characters of novel context — domain documentation, custom DSLs, complex business rules — and the model must comply with it across many downstream questions. On benchmarks that grade against *every* detail of that context, even strong open-weight models pass only **12–16%** of tasks. A single overlooked rule fails the whole response.
 

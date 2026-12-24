@@ -1,0 +1,26 @@
+- month: 2026-12-01
+  text: "New preprint: [When Does Reranking Resolve Conflicts in Conversational Memory?](https://arxiv.org/abs/2612.30091)"
+
+- month: 2026-10-01
+  text: "[CCA](https://aclanthology.org/2026.findings-emnlp.1123/) and [BID-SPO](https://aclanthology.org/2026.findings-emnlp.239/) appeared in **Findings of EMNLP 2026**."
+
+- month: 2026-10-01
+  text: "In [QERA](https://arxiv.org/abs/2610.35083), we study how asking questions first helps agents uncover implicit requirements."
+
+- month: 2026-08-01
+  text: "[EviPath](https://doi.org/10.1145/3770855.3817782) was presented as an **oral at KDD 2026** in Jeju. I also presented [HAAF](https://arxiv.org/abs/2603.14987) at the Agent4IR workshop."
+
+- month: 2026-08-01
+  text: "We released [TREK](https://github.com/TonyQJH/TREK-A-Travel-Reasoning-and-Evaluation-Kit-for-LLM-Agents-in-Complex-Trip-Planning), an open benchmark with 800 travel planning tasks and a deterministic evaluator."
+
+- month: 2026-07-01
+  text: "[Geometric Collapse](https://icml.cc/virtual/2026/poster/63395) appeared at **ICML 2026**."
+
+- month: 2026-04-01
+  text: "[RECODE-H](https://iclr.cc/virtual/2026/poster/10010312) appeared at **ICLR 2026**. Our [survey on trustworthy agentic AI](https://doi.org/10.20935/AcadAI8260) appeared in *Academia AI and Applications*."
+
+- month: 2026-03-01
+  text: "I joined AgentecFusion as Research Lead and Technical Director."
+
+- month: 2025-08-01
+  text: "I started my Ph.D. at CUHK with Prof. Irwin King."

@@ -1,0 +1,22 @@
+{% assign work = include.paper %}
+{% assign source = work.paperurl | default: work.doi | default: work.arxiv %}
+{% assign cite_id = work.url | slugify | prepend: "cite-" %}
+<div class="paper-links">
+  {% if source %}<a href="{{ source | escape }}">{% include icon.html name="paper" %} Paper</a>{% endif %}
+  {% unless include.compact %}
+    {% if work.arxiv and work.arxiv != source %}<a href="{{ work.arxiv }}">arXiv {% include icon.html name="external" %}</a>{% endif %}
+  {% endunless %}
+  {% if work.code %}<a href="{{ work.code }}">{% include icon.html name="github" %} Code</a>{% endif %}
+  <button type="button" data-cite="{{ cite_id }}" aria-haspopup="dialog">{% include icon.html name="cite" %} BibTeX</button>
+</div>
+<dialog id="{{ cite_id }}" aria-label="BibTeX citation for {{ work.title | escape }}">
+  <form method="dialog">
+    <strong>BibTeX</strong>
+    <button class="icon-button" aria-label="Close citation">{% include icon.html name="close" %}</button>
+  </form>
+  <pre tabindex="0">{% capture reference %}{% include bibtex.txt paper=work %}{% endcapture %}{{ reference | strip | escape }}</pre>
+  <div class="copy-row">
+    <span role="status"></span>
+    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+  </div>
+</dialog>

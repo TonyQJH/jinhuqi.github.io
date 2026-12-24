@@ -3,7 +3,8 @@ title: "EviPath: Synthesizing Agent Trajectories Backwards from Evidence"
 collection: portfolio
 date: 2026-05-01
 featured: true
-summary: "Reverse-engineers executable agent trajectories from evidence instead of discovering them by sparse-reward exploration. 265K trajectories; an 8B model gains +14.7 absolute EM on multi-hop QA."
+art: evipath.svg
+summary: "Working backwards from evidence, we reconstructed 265,000 sequences of retrieval and reasoning steps to train smaller models."
 tags:
   - "Agentic post-training"
   - "Data synthesis"
@@ -12,7 +13,7 @@ tags:
 
 ![EviPath: Synthesizing Agent Trajectories Backwards from Evidence]({{ site.baseurl }}/images/evipath_pipeline.png)
 
-**Agentic post-training data · KDD 2026 (Oral)** — [paper](https://arxiv.org/abs/2509.23071) · [code](https://github.com/RaynorLEE/EviPath)
+**Agentic post-training data · KDD 2026 (Oral)** — [paper](https://doi.org/10.1145/3770855.3817782) · [code](https://github.com/RaynorLEE/EviPath)
 
 RAG agent development is bottlenecked by the absence of executable ground-truth agent–environment interaction trajectories. Existing multi-hop QA datasets provide questions, answers, and supporting facts, but no stepwise supervision for retriever invocation, dynamic planning, or decision-making.
 

@@ -3,7 +3,8 @@ title: "TREK: A Deterministic Harness for Multi-Constraint Trip Planning"
 collection: portfolio
 date: 2026-08-10
 featured: true
-summary: "800 verifiable trip-planning tasks over a 212,530-record synthetic knowledge base, a production-style RESTful tool sandbox, and a fully deterministic evaluator with no LLM judge. Across 15 frontier agents, the best full-plan rate is 46.2%."
+art: trek.svg
+summary: "Can an agent plan a trip that someone could actually take? TREK checks 800 itineraries against a simulated booking system without relying on an LLM judge."
 tags:
   - "Planning"
   - "Verifiable evaluation"

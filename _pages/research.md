@@ -1,15 +1,12 @@
 ---
 layout: page
 title: "Research Statement"
-eyebrow: "Ph.D. research direction"
-lede: "Making long-horizon LLM agents reliable by compiling messy context into state a machine can check — and turning that check into training signal."
+lede: "How can an agent keep track of changing facts, turn them into a plan and check that the plan will work?"
 permalink: /research/
+download: /files/Jinhu_Qi_Research_Statement.pdf
+download_date: August 2026
 description: "Research statement: context compilation, verifiable planning evaluation, and agent harness engineering for long-context LLM agents."
 ---
-
-<p class="small muted" style="margin-top:-1rem">
-  <a href="{{ site.baseurl }}/files/Jinhu_Qi_Research_Statement.pdf">Download as PDF</a> · last updated August 2026
-</p>
 
 ## The problem
 
@@ -41,7 +38,12 @@ The claim I want to test is that a single mechanism — compiling messy context 
 
 There is preliminary evidence for exactly that, described below.
 
-## What I have established so far
+## Context and memory
+{: #context }
+
+Suppose a user changes a coffee recipe from six ounces of water to five. The question “What ratio did I use **before** the change?” and its opposite retrieve the same two messages. Can a reranker actually tell which one the question asks for? In our [study of conflicting memories]({{ '/publication/2026-12-18-memory' | relative_url }}), we swap the dates while holding the words fixed. We find that delivering relevant evidence and choosing the right version of a fact are different skills. Sometimes showing the reader **both reports** works better than trusting the top result.
+
+In [QERA]({{ '/publication/2026-10-26-qera' | relative_url }}), we tackle another problem with long conversations: the latest request rarely contains the entire specification. Asking targeted questions about the history before drafting an answer raised the average task success rate from **14.6% to 21.0%** across four models on CL-bench Life.
 
 **Context compilation works, and the compilation step is what carries it.** In [CCA]({{ '/portfolio/portfolio-cca/' | relative_url }}) I treat in-context learning as a compilation problem: a compiler extracts a typed JSON IR from raw context (rules grouped by polarity, verbatim exact terms, workflow, output schema); a code generator emits executable Python verifiers from that IR; a reasoner drafts against the IR as an explicit checklist; and a correction stage regenerates on flagged violations. This converts the diffuse question *"did I remember everything?"* into the mechanical check *"did my code verifier pass?"*
 
@@ -49,11 +51,17 @@ Around a **frozen** model, on CL-bench (1,899 rubric-graded tasks, four domains,
 
 The result I care about most is the ablation. Across seven controlled feature removals, **injecting the typed IR as an explicit checklist is the load-bearing component** (−3.07 pp when removed), roughly 2.5× the contribution of the correction loop. The gain arrives *before any verifier code runs*. That is what makes me believe the mechanism generalizes: it is not a trick about code execution, it is about making structure explicit.
 
+## Planning under constraints
+{: #planning }
+
 **Planning needs evaluation that can certify, not estimate.** In [TREK]({{ '/portfolio/portfolio-trek/' | relative_url }}) I argue that the bottleneck in constrained planning is measurement itself. No soft rubric or LLM judge can *certify* that a returned plan is executable end to end; such scores are neither reproducible nor auditable. So I built the opposite: 800 tasks over a synthetic, internally consistent 212,530-record knowledge base where feasibility labels are correct *by construction*; a production-style RESTful tool sandbox with strict parameter validation and structured errors; and a fully deterministic, rule-based evaluator over nine constraint dimensions that is bit-reproducible on re-run. A 15-annotator human-verified gold scores a perfect 1.0 on all 800 tasks, so the ceiling is provably reachable and every remaining gap is attributable to the agent.
 
 Two findings shape my agenda. Across 15 frontier agents the best full-plan rate is 46.2%, the median 6.6%. And the dominant failure — satisfying needs the user never stated — **rises with capability**: the strongest model clears every other dimension above 86.7% while still failing implicit needs on 53.7% of applicable tasks. Inferring and using unstated information is not a low-hanging fruit that scale removes; it is the frontier problem that scale exposes.
 
-**Verified tasks are training data.** Verification is not only a scoring device. In [EviPath]({{ '/portfolio/portfolio-evipath/' | relative_url }}) (KDD 2026, Oral) we reverse-engineer executable agent trajectories from evidence rather than discovering them by sparse-reward exploration — which cold-starts badly when the base model lacks the priors to find any rewarded action sequence. The resulting 265K-trajectory corpus lets an 8B model gain +14.7 absolute Exact Match on multi-hop QA. A task that can be checked can be trained on.
+## Verification and learning
+{: #verification }
+
+**Verified tasks are training data.** In [EviPath]({{ '/portfolio/portfolio-evipath/' | relative_url }}) (KDD 2026, Oral) we work backwards from supporting evidence to reconstruct a sequence of actions an agent can execute. This gives small models examples to learn from even when they rarely discover a correct sequence on their own. Training on 265,000 such trajectories improved an 8B model’s exact match score by **14.7 percentage points** on multi-hop question answering.
 
 **The failure modes are real, not academic.** As Research Lead at AgentecFusion I harden a production trip-planning agent against exactly these problems: three-layer defences against fabricated flights, chain-integrity validation asserting that outbound legs reach the destination and return legs the origin, structured error contracts so the agent surfaces typed failures rather than inventing results, and per-request trace correlation across 23 instrumented stages. TREK's evaluation dimensions were not derived from the literature. They came from production incidents.
 

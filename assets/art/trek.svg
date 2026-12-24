@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-88 0 352 126" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#cef1ec"/><stop offset="1" stop-color="#f2fbf6"/>
+    </linearGradient>
+    <g id="contours" stroke="#218f88">
+      <path id="ridge" d="M-12-49C22-58 57-47 48-8S17 59-6 57s-5-31-28-41-8-54 22-65Z"/>
+      <use href="#ridge" transform="scale(.88)"/><use href="#ridge" transform="scale(.76)"/>
+      <use href="#ridge" transform="scale(.64)"/><use href="#ridge" transform="scale(.52)"/>
+      <use href="#ridge" transform="scale(.40)"/><use href="#ridge" transform="scale(.28)"/>
+      <use href="#ridge" transform="scale(.16)"/>
+    </g>
+  </defs>
+  <path fill="url(#bg)" d="M-88 0h352v126H-88z"/>
+  <g opacity=".35" stroke-width=".65">
+    <use href="#contours" transform="translate(11 6) scale(1.45) rotate(-60)"/>
+    <use href="#contours" transform="translate(127 102) scale(1.32) rotate(44)"/>
+    <use href="#contours" transform="translate(46 123) scale(.77)"/>
+    <use href="#contours" transform="translate(150 -17) scale(.98)"/>
+    <use href="#contours" transform="translate(-41 105) rotate(45)"/>
+    <use href="#contours" transform="translate(237 68) scale(1.28) rotate(-15)"/>
+  </g>
+  <path d="M25 85C63 82 49 33 75 44s-12 56 26 42 7-34 40-52" stroke="white" stroke-width="6"/>
+  <path d="M25 85C63 82 49 33 75 44s-12 56 26 42 7-34 40-52" stroke="#047a78" stroke-width="2.6" stroke-dasharray="4 3"/>
+  <g stroke="#fff" stroke-width="2" fill="#05817c">
+    <circle cx="25" cy="85" r="6"/><circle cx="75" cy="44" r="4.5"/><circle cx="101" cy="86" r="4.5"/>
+    <circle cx="141" cy="34" r="6"/>
+  </g>
+  <circle cx="141" cy="34" r="12" stroke="#238a85"/>
+</svg>

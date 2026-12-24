@@ -1,0 +1,36 @@
+<svg class="icon icon-{{ include.name }}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case include.name -%}
+  {%- when "mail" -%}
+    <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>
+  {%- when "scholar" -%}
+    <path fill="currentColor" stroke="none" d="m0 8 12-6 12 6-12 6zM4.5 12l7.5 3.75L19.5 12v5C16 21 8 21 4.5 17z"/><path d="M22 9v7"/>
+  {%- when "github" -%}
+    <path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/>
+  {%- when "linkedin" -%}
+    <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.6 1.5h16.8a2.1 2.1 0 0 1 2.1 2.1v16.8a2.1 2.1 0 0 1-2.1 2.1H3.6a2.1 2.1 0 0 1-2.1-2.1V3.6a2.1 2.1 0 0 1 2.1-2.1Zm2.9 3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM5 9.6h3.1v9.6H5zm5 0h3v1.3c.6-1 1.7-1.6 3-1.6 3 0 3.6 1.9 3.6 4.6v5.3h-3.1v-4.7c0-1.2 0-2.6-1.6-2.6-1.6 0-1.8 1.2-1.8 2.5v4.8H10Z"/>
+  {%- when "paper" -%}
+    <path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/>
+  {%- when "moon" -%}
+    <path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/>
+  {%- when "sun" -%}
+    <circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/>
+  {%- when "menu" -%}
+    <path d="M3 7h18M3 17h18"/>
+  {%- when "close" -%}
+    <path d="m5 5 14 14M19 5 5 19"/>
+  {%- when "right" -%}
+    <path d="M3 12h17m-7-7 7 7-7 7"/>
+  {%- when "up" -%}
+    <path d="M12 21V4m-7 7 7-7 7 7"/>
+  {%- when "external" -%}
+    <path d="M6 18 18 6M6 6h12v12"/>
+  {%- when "down" -%}
+    <path d="m5 9 7 7 7-7"/>
+  {%- when "download" -%}
+    <path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 2v13m-5-5 5 5 5-5"/>
+  {%- when "cite" -%}
+    <path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/>
+  {%- when "search" -%}
+    <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+  {%- endcase -%}
+</svg>

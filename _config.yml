@@ -11,9 +11,9 @@ locale                   : "en-US"
 title                    : "Jinhu Qi"
 title_separator          : "-"
 name                     : &name "Jinhu Qi"
-description              : &description "Ph.D. student at CUHK working on long-context LLM agents, verifiable planning evaluation, and agent harness engineering."
-url                      : https://tonyqjh.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
-baseurl                  : "/jinhuqi.github.io" # repo is a project page, not a user page
+description              : &description "Jinhu Qi (齐金虎), Ph.D. student at The Chinese University of Hong Kong. Research on reliable LLM agents, conversational memory and verifiable planning."
+url                      : https://tonyqjh.github.io
+baseurl                  : "/jinhuqi.github.io"
 repository               : "https://github.com/TonyQJH/jinhuqi.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
@@ -23,6 +23,8 @@ author:
   # Biographic information
   avatar           : "jinhuqi.png"
   name             : "Jinhu Qi"
+  chinese_name     : "齐金虎"
+  academic_email   : "jhqi25@cse.cuhk.edu.hk"
   pronouns         : # example: "she/her"  
   bio              : "Ph.D. student in Computer Science and Engineering at CUHK, advised by Prof. Irwin King. I build the infrastructure that makes long-context, long-horizon LLM agents reliable: context compilation, verifiable planning evaluation, and the harnesses in between."
   location         : "Hong Kong SAR"
@@ -181,6 +183,7 @@ exclude:
   - Rakefile
   - README
   - tmp
+  - Untitled
   - vendor
 keep_files:
   - .git

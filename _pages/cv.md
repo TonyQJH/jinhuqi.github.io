@@ -1,17 +1,17 @@
 ---
 layout: page
 title: "Curriculum Vitae"
-eyebrow: "Full record"
-lede: "Ph.D. student at CUHK. Ten papers, six as first author — seven of them in 2026 alone. I build the data, sandboxes, and evaluators as well as the models."
+eyebrow: "Jinhu Qi · 齐金虎"
+lede: "Ph.D. student in Computer Science and Engineering at The Chinese University of Hong Kong."
+download: /files/Jinhu_Qi_CV.pdf
+download_date: August 2026
 permalink: /cv/
 redirect_from:
   - /resume
 wide: true
 ---
 
-<p class="small muted" style="margin-top:-1rem">
-  <a href="{{ site.baseurl }}/files/Jinhu_Qi_CV.pdf">Download as PDF</a> · last updated August 2026
-</p>
+<a href="mailto:{{ site.author.academic_email }}">{{ site.author.academic_email }}</a> · <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
 
 <div class="prose" markdown="1">
 
@@ -64,7 +64,7 @@ I build the infrastructure that makes long-context, long-horizon LLM agents reli
 
 <ul>
   <li>Own the full loop on my projects: task and data construction, tool sandbox, deterministic evaluators, multi-vendor agent runs, and failure analysis.</li>
-  <li>First-authored TREK, CCA, and HAAF; co-authored EviPath (KDD 2026 Oral) and Geometric Collapse (ICML 2026).</li>
+  <li>First-authored CCA (Findings of EMNLP 2026), TREK, QERA, and HAAF; co-authored BID-SPO (Findings of EMNLP 2026), EviPath (KDD 2026 Oral), and Geometric Collapse (ICML 2026).</li>
 </ul>
 
 <div class="cv-row">
@@ -104,10 +104,10 @@ I build the infrastructure that makes long-context, long-horizon LLM agents reli
   <div class="when">Jul 2018 – Aug 2018</div>
 </div>
 
-## Publications
+## Recent papers
 
 <div class="prose" markdown="1">
-Ten papers, six as first author — see the <a href="{{ '/publications/' | relative_url }}">full list</a> with links to arXiv and code.
+See [all publications and preprints]({{ '/publications/' | relative_url }}) for papers, code and BibTeX.
 </div>
 
 {% assign recent = site.publications | sort: "date" | reverse %}
