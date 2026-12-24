@@ -1,0 +1,19 @@
+<dialog id="site-search" aria-label="Search site" data-label-zh="搜索全站">
+  <div class="command-query">
+    {% include icon.html name="search" %}
+    <input id="command-input" type="search" autocomplete="off" spellcheck="false" autofocus
+      role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results"
+      aria-label="Search site" data-label-zh="搜索全站"
+      placeholder="Search papers, projects, people…" data-placeholder-zh="搜索论文、项目、合作者…">
+    <form method="dialog">
+      <button class="icon-button" aria-label="Close search" data-label-zh="关闭搜索">{% include icon.html name="close" %}</button>
+    </form>
+  </div>
+  <p class="command-status" role="status"></p>
+  <div id="command-results" role="listbox" aria-label="Results" data-label-zh="搜索结果"></div>
+  <div class="command-help">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> <span data-zh="选择">Navigate</span></span>
+    <span><kbd>↵</kbd> <span data-zh="打开">Open</span></span>
+    <span><kbd>Esc</kbd> <span data-zh="关闭">Close</span></span>
+  </div>
+</dialog>

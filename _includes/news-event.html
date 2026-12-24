@@ -1,0 +1,5 @@
+<li>
+  <time datetime="{{ include.event.month | date: '%Y-%m' }}" data-zh="{{ include.event.month | date: '%Y 年 %m 月' }}">{{ include.event.month | date: "%b %Y" }}</time>
+  <div class="en-only">{{ include.event.text | markdownify }}</div>
+  <div class="zh-only">{{ include.event.zh | default: include.event.text | markdownify }}</div>
+</li>

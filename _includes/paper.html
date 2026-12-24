@@ -1,5 +1,8 @@
 {% assign p = include.paper %}
-<article class="paper{% if include.featured %} featured{% endif %}" data-category="{{ p.category }}">
+{% assign paper_key = p.url | split: '/' | last %}
+{% assign insight = site.data.papers[paper_key] %}
+<article class="paper{% if include.featured %} featured{% endif %}" data-category="{{ p.category }}" data-paper="{{ paper_key }}"
+  data-keywords="{{ p.title | escape }} {{ insight.label }} {{ insight.title_zh | escape }} {{ insight.finding | escape }} {{ insight.finding_zh | escape }} {{ p.venue | strip_html | escape }}">
   {% if include.featured and p.art %}
     <img class="paper-art" src="{{ '/assets/art/' | append: p.art | relative_url }}" alt="" width="176" height="126" loading="lazy">
   {% endif %}
@@ -7,12 +10,13 @@
     <div class="venue{% if p.category == 'preprints' %} preprint{% endif %}">
       {% if p.venue_url %}<a href="{{ p.venue_url }}">{{ p.venue_short | escape }}</a>{% else %}{{ p.venue_short | escape }}{% endif %}
       {% if p.award == "Best Paper Award" %}
-        <span class="distinction">{% include icon.html name="award" %} {{ p.award }}</span>
-      {% elsif p.award %}<span class="award">{{ p.award }}</span>{% endif %}
+        <span class="distinction">{% include icon.html name="award" %} <span data-zh="最佳论文奖">{{ p.award }}</span></span>
+      {% elsif p.award %}<span class="award" data-zh="口头报告">{{ p.award }}</span>{% endif %}
     </div>
-    <h3><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h3>
+    <h3><a href="{{ p.url | relative_url }}" data-zh="{{ insight.title_zh | escape }}">{{ p.title | escape }}</a></h3>
+    <p class="finding" data-zh="{{ insight.finding_zh | escape }}">{{ insight.finding | default: p.excerpt | escape }}</p>
     <p class="authors">{{ p.authors | escape | replace: '**Jinhu Qi**', '<strong>Jinhu Qi</strong>' }}</p>
-    {% if p.contribution %}<p class="muted small">{{ p.contribution }}</p>{% endif %}
+    {% if p.contribution %}<p class="muted small" data-zh="Jinhu Qi 与 Wentao Zhang 为共同第一作者。">{{ p.contribution }}</p>{% endif %}
     {% include paper-links.html paper=p compact=include.featured %}
   </div>
 </article>

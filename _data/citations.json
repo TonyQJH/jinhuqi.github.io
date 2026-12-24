@@ -1,0 +1,29 @@
+{
+  "profile": "chfNrdYAAAAJ",
+  "as_of": "2026-12-24",
+  "total": 144,
+  "h_index": 7,
+  "i10_index": 6,
+  "annual": [
+    {"year": 2024, "count": 10},
+    {"year": 2025, "count": 22},
+    {"year": 2026, "count": 109}
+  ],
+  "papers": {
+    "2026-12-18-memory": {"id": "Wp0gIr-vW9MC", "count": null},
+    "2026-10-26-qera": {"id": "4DMP91E08xMC", "count": null},
+    "2026-10-03-spec2game": {"id": "4TOpqqG69KYC", "count": null},
+    "2026-10-01-bid-spo": {"id": "aqlVkmm33-oC", "count": null},
+    "2026-08-10-trek": {"id": "KlAtU1dfN6UC", "count": 2},
+    "2026-08-09-evipath": {"id": "Tyk-4Ss8FVUC", "count": 6},
+    "2026-08-08-haaf": {"id": "Se3iqnhoufwC", "count": 2},
+    "2026-07-15-geometric-collapse": {"id": "3fE2CSJIrl8C", "count": 1},
+    "2026-07-01-cca": {"id": "_kc_bZDykSQC", "count": 2},
+    "2026-06-09-kaware": {"id": "MXK_kJrjxJIC", "count": 2},
+    "2026-04-29-trustworthy-agentic-survey": {"id": "8k81kl-MbHgC", "count": 41},
+    "2026-04-24-recode-h": {"id": "YsMSGLbcyi4C", "count": 22},
+    "2025-04-28-llm-augmentation-stance": {"id": "9yKSN-GCB0IC", "count": 9},
+    "2024-09-20-tibet-rag": {"id": "eQOLeE2rZwMC", "count": 17},
+    "2024-06-01-tibet-llm-system": {"id": "WF5omc3nYNoC", "count": 11}
+  }
+}

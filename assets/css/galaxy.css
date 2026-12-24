@@ -1,0 +1,150 @@
+.library-meta { margin-block: 1.35rem 1.1rem; gap: 1.05rem; }
+.library-meta .text-link { margin-left: auto; }
+.view-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: .2rem;
+  border: 1px solid var(--rule);
+  background: var(--tint);
+  border-radius: .65rem;
+}
+.view-switch button {
+  display: flex;
+  align-items: center;
+  gap: .44rem;
+  border-radius: .45rem;
+  font-size: .9rem;
+  font-weight: 560;
+  padding: .44rem .85rem;
+  color: var(--muted);
+}
+.view-switch button:hover { color: var(--blue); }
+.view-switch button[aria-pressed="true"] { color: var(--blue); background: var(--bg); box-shadow: 0 1px 4px #0f20571c; }
+.stellar-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34%;
+  background: #0c142d;
+  color: #f6f9ff;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid #283558;
+}
+.sky {
+  min-height: 31rem;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 24% 22%, #213d784d, transparent 54%),
+    radial-gradient(ellipse at 74% 80%, #40296b57, transparent 58%),
+    #080f24;
+}
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 29px 13px, #b4cafa75 .7px, transparent 1.1px) 0 0 / 79px 97px,
+    radial-gradient(circle at 22px 67px, #c1cdff77 .9px, transparent 1.4px) 0 0 / 151px 127px,
+    radial-gradient(circle at 13px 32px, #b2ccff3d .7px, transparent 1px) 0 0 / 43px 49px;
+}
+.constellations { width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none; }
+.constellations :is(line, ellipse) { vector-effect: non-scaling-stroke; }
+.orbits { fill: none; stroke: #788fd62b; stroke-width: 1; stroke-dasharray: 2 5; }
+.edges line { stroke: #788ec25e; stroke-width: 1; transition: stroke .22s; }
+.edges .highlight { stroke: #dfeaffc9; stroke-width: 1.45; }
+#sky-panel [data-topic="context"] { --light: #80b9ff; --dark: #3264ce; }
+#sky-panel [data-topic="agents"] { --light: #c2a2ff; --dark: #7659c9; }
+#sky-panel [data-topic="retrieval"] { --light: #5de5d8; --dark: #138d81; }
+#sky-panel [data-topic="evaluation"] { --light: #ff9fb4; --dark: #c54a6e; }
+.star {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--light);
+  touch-action: manipulation;
+}
+.star.prize { color: #ffd275; }
+.star-dot {
+  width: var(--diameter);
+  height: var(--diameter);
+  border-radius: 100%;
+  border: 1.8px solid currentColor;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor, 0 0 22px color-mix(in srgb, currentColor 55%, transparent);
+  transition: transform .2s;
+}
+.unreported .star-dot { background: #0b1432; }
+.star.prize .star-dot { min-height: 15px; min-width: 15px; }
+.star.prize::before {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  clip-path: polygon(50% 0%,55% 39%,100% 50%,55% 61%,50% 100%,45% 61%,0% 50%,45% 39%);
+  z-index: -1;
+}
+.star::after { content: ""; position: absolute; inset: 0; border-radius: 100%; border: 1px solid currentColor; opacity: 0; }
+.star[aria-pressed="true"]::after { opacity: .7; }
+.star[aria-pressed="true"] { z-index: 1; }
+.star:is(:hover,:focus-visible) .star-dot { transform: scale(1.15); }
+.star:focus-visible { outline-color: #fff; }
+.star-name {
+  position: absolute;
+  top: calc(100% + 2px);
+  color: #d7e2fc;
+  white-space: nowrap;
+  background: #0b132bdf;
+  padding: 0 .16rem;
+  border-radius: .25rem;
+  font: 500 .76rem/1.4 var(--mono);
+  text-shadow: 0 1px 4px #000, 0 0 6px #060d20;
+}
+.star[aria-pressed="true"] .star-name, .star.prize .star-name { color: inherit; font-weight: 650; }
+#star-detail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid #28365a;
+  padding: clamp(1.3rem, 2.6vw, 2rem);
+}
+.star-topic { color: var(--light); font-size: .86rem; font-weight: 560; }
+#star-detail h2 { font: 530 clamp(1.4rem, 2vw, 1.65rem)/1.16 var(--serif); letter-spacing: -.02em; margin: 1.1rem 0 .9rem; text-wrap: pretty; }
+.star-title { color: white; }
+.star-venue { font-weight: 550; color: #a6c5ff; font-size: .9rem; margin-bottom: 1rem; }
+.star-venue span { display: block; color: #ffd275; }
+.star-finding { font-size: .95rem; color: #d0dcf6; line-height: 1.65; }
+.star-actions { border-top: 1px solid #28365a; padding-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; }
+.star-count { color: #bccbe8; font-size: .84rem; }
+.star-actions a { color: #b2cbff; }
+.star-actions a:hover { color: white; }
+.sky-legend { margin-top: 1.25rem; display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.55rem; font-size: .85rem; }
+.sky-legend span { display: inline-flex; align-items: center; gap: .48rem; }
+.sky-legend span::before { content: ""; width: .59rem; height: .59rem; border-radius: 50%; background: var(--dark); }
+[data-theme="dark"] .sky-legend span::before { background: var(--light); }
+.sky-legend .prize::before { background: #dc9416 !important; border-radius: .05rem; transform: rotate(45deg); }
+.sky-caption { font-size: .86rem; line-height: 1.65; color: var(--muted); margin-top: .85rem; }
+.sky-caption a { display: inline-block; }
+@media (max-width: 54rem) {
+  .stellar-map { grid-template-columns: 1fr; }
+  .sky { min-height: 27rem; }
+  #star-detail { border: none; border-top: 1px solid #28365a; }
+  #star-detail h2 { margin: .6rem 0; }
+  .star-finding { margin-bottom: .6rem; }
+  .star-venue { margin-bottom: .45rem; }
+  .star-actions { padding-top: .5rem; }
+}
+@media (max-width: 35rem) {
+  .view-switch button { padding: .42rem .6rem; }
+  .library-meta { gap: .5rem; }
+  .library-meta #result-count { margin-left: auto; font-size: .84rem; }
+  .library-meta .text-link { display: none; }
+  .star-name { font-size: clamp(.62rem, 2.9vw, .74rem); }
+  .sky { min-height: 25.5rem; }
+  .sky-legend { font-size: .78rem; gap: .45rem .9rem; }
+  #star-detail { padding: 1.25rem; }
+}

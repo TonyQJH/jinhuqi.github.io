@@ -1,23 +1,69 @@
 # Header navigation. Order here is the order on the site.
 main:
   - title: "About"
+    zh: 主页
     url: /
+    keywords: "Jinhu Qi 齐金虎 Irwin King MISC Lab CUHK PhD 香港中文大学 博士"
 
   - title: "Research"
+    zh: 研究
     url: /research/
+    keywords: "research statement 研究陈述"
 
   - title: "Publications"
+    zh: 论文
     url: /publications/
+    keywords: "papers articles preprints 文献 预印本"
     collection: publications
 
   - title: "Projects"
+    zh: 项目
     url: /projects/
     collection: portfolio
 
   - title: "Talks"
+    zh: 报告
     url: /talks/
     collection: talks
 
   - title: "Teaching"
+    zh: 教学
     url: /teaching/
     collection: teaching
+
+  - title: "Card"
+    zh: 名片
+    url: /card/
+    keywords: "Jinhu Qi contact vCard QR email scholar LinkedIn WSDM 名片 联系方式 邮箱 微信 扫码 二维码"
+
+shortcuts:
+  - title: "Try the memory experiment"
+    zh: 体验记忆时间互换实验
+    url: /publication/2026-12-18-memory#experiment
+  - title: "Research Galaxy"
+    zh: 论文星系
+    url: /publications/#galaxy
+  - title: "Curriculum vitae"
+    zh: 个人简历
+    url: /cv/
+    keywords: "CV resume contact education industry AgentecFusion Tencent Hunyuan 实习 腾讯 混元 顾问"
+  - title: "Academic journey"
+    zh: 学术历程
+    url: /#journey
+    keywords: "University of Oregon USC CUHK Tencent Hunyuan education 俄勒冈 南加州 港中文 腾讯混元"
+  - title: "Citation history"
+    zh: 历年引用
+    url: /#citations
+    keywords: "Scholar h-index i10-index 被引"
+  - title: "Context and memory"
+    zh: 上下文与记忆
+    url: /research/#context
+    keywords: "CCA QERA long context 长上下文"
+  - title: "Planning under constraints"
+    zh: 约束下的规划
+    url: /research/#planning
+    keywords: "TREK travel plans 旅行规划"
+  - title: "Verification and learning"
+    zh: 验证与学习
+    url: /research/#verification
+    keywords: "EviPath trajectories 训练 轨迹"

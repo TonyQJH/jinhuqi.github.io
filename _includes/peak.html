@@ -1,0 +1,11 @@
+{% assign record = site.data.papers[include.paper] %}
+{% assign address = include.paper | prepend: '/publication/' %}
+{% assign featured_work = site.publications | where: "permalink", address | first %}
+<a class="peak {{ include.key }}" href="{{ '/research/' | relative_url }}#{{ include.key }}" aria-describedby="note-{{ include.key }}">
+  <span data-zh="{{ include.zh }}">{{ include.label }}</span>
+</a>
+<div class="peak-note" id="note-{{ include.key }}" role="tooltip">
+  <strong>{{ featured_work.venue_short }}{% if featured_work.award %} · <span data-zh="最佳论文奖">{{ featured_work.award }}</span>{% endif %}</strong>
+  <b data-zh="{{ record.title_zh | split: '：' | first | escape }}">{{ featured_work.title | split: ': ' | first | escape }}</b>
+  <span data-zh="{{ record.finding_zh | escape }}">{{ record.finding | escape }}</span>
+</div>

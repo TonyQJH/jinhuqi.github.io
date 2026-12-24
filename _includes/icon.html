@@ -34,5 +34,19 @@
     <path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/>
   {%- when "search" -%}
     <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+  {%- when "play" -%}
+    <circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/>
+  {%- when "swap" -%}
+    <path d="M3 7h17l-4-4M21 17H4l4 4"/>
+  {%- when "list" -%}
+    <path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/>
+  {%- when "galaxy" -%}
+    <circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="11" ry="5.5" transform="rotate(-36 12 12)"/><path d="M5 2v4M3 4h4m12 14v4m-2-2h4"/>
+  {%- when "contact" -%}
+    <circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M19 7v8M15 11h8"/>
+  {%- when "share" -%}
+    <path d="M12 15V2M7 7l5-5 5 5M5 10H3v11h18V10h-2"/>
+  {%- when "qr" -%}
+    <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4M14 20h2m5 0v1M21 14h-.2"/>
   {%- endcase -%}
 </svg>

@@ -5,4 +5,5 @@
 {%- assign years = as_of | date: "%Y" | minus: start_year -%}
 {%- if current_month < start_month -%}{% assign years = years | minus: 1 %}{%- endif -%}
 {%- assign ordinals = "First,Second,Third,Fourth,Fifth,Sixth" | split: "," -%}
-{%- if years >= 0 and years < ordinals.size -%}{{ ordinals[years] }}-year {% endif -%}Ph.D. student
+{%- assign zh_years = "一,二,三,四,五,六" | split: "," -%}
+<span data-zh="博士{% if years >= 0 and years < ordinals.size %}{{ zh_years[years] }}年级{% else %}研究生{% endif %}">{% if years >= 0 and years < ordinals.size %}{{ ordinals[years] }}-year {% endif %}Ph.D. student</span>

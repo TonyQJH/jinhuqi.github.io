@@ -2,21 +2,24 @@
 {% assign source = work.paperurl | default: work.doi | default: work.arxiv %}
 {% assign cite_id = work.url | slugify | prepend: "cite-" %}
 <div class="paper-links">
-  {% if source %}<a href="{{ source | escape }}">{% include icon.html name="paper" %} Paper</a>{% endif %}
+  {% if work.url == '/publication/2026-12-18-memory' %}
+    <button class="demo-button js-only" type="button" data-experiment aria-haspopup="dialog">{% include icon.html name="play" %} <span data-zh="体验日期互换实验">Try the experiment</span></button>
+  {% endif %}
+  {% if source %}<a href="{{ source | escape }}">{% include icon.html name="paper" %} <span data-zh="论文">Paper</span></a>{% endif %}
   {% unless include.compact %}
     {% if work.arxiv and work.arxiv != source %}<a href="{{ work.arxiv }}">arXiv {% include icon.html name="external" %}</a>{% endif %}
   {% endunless %}
-  {% if work.code %}<a href="{{ work.code }}">{% include icon.html name="github" %} Code</a>{% endif %}
+  {% if work.code %}<a href="{{ work.code }}">{% include icon.html name="github" %} <span data-zh="代码">Code</span></a>{% endif %}
   <button type="button" data-cite="{{ cite_id }}" aria-haspopup="dialog">{% include icon.html name="cite" %} BibTeX</button>
 </div>
 <dialog id="{{ cite_id }}" aria-label="BibTeX citation for {{ work.title | escape }}">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation">{% include icon.html name="close" %}</button>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用">{% include icon.html name="close" %}</button>
   </form>
   <pre tabindex="0">{% capture reference %}{% include bibtex.txt paper=work %}{% endcapture %}{{ reference | strip | escape }}</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>

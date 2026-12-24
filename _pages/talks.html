@@ -7,9 +7,11 @@ wide: true
 
 <ul class="entries">
 {% for t in site.talks reversed %}
+  {% assign key = t.url | split: '/' | last %}
+  {% assign cn = site.data.chinese[key] %}
   <li>
-    <p class="entry-title"><a href="{{ t.url | relative_url }}">{{ t.title }}</a></p>
-    <p class="entry-meta">
+    <p class="entry-title"><a data-zh="{{ cn.title }}" href="{{ t.url | relative_url }}">{{ t.title }}</a></p>
+    <p class="entry-meta" data-zh="{{ cn.venue }} · {{ cn.location }} · {{ t.date | date: '%Y 年 %m 月' }} · {{ cn.type }}">
       {{ t.venue }}{% if t.location %} · {{ t.location }}{% endif %} · {{ t.date | date: "%b %Y" }}
       {% if t.type %} · <span class="muted">{{ t.type }}</span>{% endif %}
     </p>

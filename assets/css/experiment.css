@@ -1,0 +1,50 @@
+#experiment {
+  width: min(35rem, calc(100% - 1.75rem));
+  padding: clamp(1rem, 3vw, 1.85rem);
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+.lab-label { color: var(--blue); font-size: .86rem; font-weight: 580; }
+#experiment form { margin: -.4rem -.45rem .5rem 0; }
+#experiment h2 { margin: .6rem 0; font-size: clamp(1.75rem, 4vw, 2.25rem); }
+#experiment p { line-height: 1.6; font-size: .94rem; }
+.scenario { color: var(--muted); }
+.memory-notes { border-block: 1px solid var(--rule); }
+.memory-notes > div { display: grid; grid-template-columns: 5.3rem 1fr; gap: .6rem; align-items: center; padding-block: .85rem; }
+.memory-notes > div + div { border-top: 1px dashed var(--rule); }
+.memory-notes time {
+  color: var(--blue);
+  background: var(--wash);
+  text-align: center;
+  padding-block: .34rem;
+  font-weight: 600;
+  border-radius: .4rem;
+}
+.swapped .memory-notes time { animation: swap-date .32s ease-out; }
+.swapped .memory-notes > div:last-child time { animation-direction: reverse; animation-name: swap-other; }
+@keyframes swap-date { from { transform: translateY(2rem); opacity: 0; } }
+@keyframes swap-other { to { transform: translateY(-2rem); opacity: 0; } }
+#experiment fieldset { border: 0; padding: 0; margin: 1.1rem 0 .6rem; min-width: 0; }
+#experiment legend { color: var(--ink); font-weight: 580; margin-bottom: .7rem; padding: 0; line-height: 1.4; }
+.answer {
+  width: calc(50% - .5rem);
+  min-height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  font-weight: 570;
+}
+.answer + .answer { margin-left: .55rem; }
+.answer:enabled:hover { border-color: var(--blue); background: var(--wash); }
+.answer:disabled { cursor: default; color: var(--muted); }
+.answer.correct { color: var(--blue); background: var(--wash); border-color: currentColor; }
+.answer.correct::before { content: "✓ "; }
+.answer.wrong { text-decoration: line-through; color: var(--oral); }
+.feedback { margin: .7rem 0; }
+.feedback:empty { margin: 0; }
+.lab-result { padding: 1.05rem 1.15rem; background: var(--tint); border-radius: .7rem; }
+.lab-result p { margin: .35rem 0 .7rem; }
+.lab-result > div { display: flex; align-items: center; justify-content: space-between; }
+@media (max-width: 30rem) {
+  .memory-notes > div { grid-template-columns: 4.9rem 1fr; font-size: .92rem; }
+  .lab-result { padding: .85rem; }
+}

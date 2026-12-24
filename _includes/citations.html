@@ -3,15 +3,15 @@
 {% assign reported = 0 %}
 <section class="citations" aria-labelledby="citations">
   <div class="section-heading">
-    <h2 id="citations">Citations</h2>
-    <a class="text-link" href="{{ site.author.googlescholar | escape }}">Scholar {% include icon.html name="external" %}</a>
+    <h2 id="citations" data-zh="引用情况">Citations</h2>
+    <a class="text-link" href="{{ site.author.googlescholar | escape }}"><span data-zh="谷歌学术">Scholar</span> {% include icon.html name="external" %}</a>
   </div>
   <dl class="citation-totals">
-    <div><dt>All time</dt><dd>{{ stats.total }}</dd></div>
-    <div><dt>h-index</dt><dd>{{ stats.h_index }}</dd></div>
-    <div><dt>i10-index</dt><dd>{{ stats.i10_index }}</dd></div>
+    <div><dt data-zh="总引用">All time</dt><dd data-stat="total">{{ stats.total }}</dd></div>
+    <div><dt data-zh="h 指数">h-index</dt><dd data-stat="h_index">{{ stats.h_index }}</dd></div>
+    <div><dt data-zh="i10 指数">i10-index</dt><dd data-stat="i10_index">{{ stats.i10_index }}</dd></div>
   </dl>
-  <ol class="citation-chart" aria-label="Citations received per year" style="--peak: {{ peak }}">
+  <ol class="citation-chart" aria-label="Citations received per year" data-label-zh="每年新增引用量" style="--peak: {{ peak }}">
     {% for entry in stats.annual %}
       {% assign reported = reported | plus: entry.count %}
       <li>
@@ -21,7 +21,7 @@
     {% endfor %}
   </ol>
   <details class="citation-source">
-    <summary>Google Scholar · {{ stats.as_of | date: "%d %b %Y" }} {% include icon.html name="down" %}</summary>
+    <summary>Google Scholar · <span data-snapshot-date>{{ stats.as_of | date: "%d %b %Y" }}</span> {% include icon.html name="down" %}</summary>
     <p>Each bar shows citations received that year, not a running total.{% if reported != stats.total %} Google Scholar reports {{ stats.total }} overall and {{ reported }} across the years shown.{% endif %}</p>
   </details>
 </section>

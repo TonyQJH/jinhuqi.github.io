@@ -2,16 +2,23 @@
 layout: base
 ---
 
+{% assign key = page.url | split: '/' | last %}
+{% assign cn = site.data.chinese[key] %}
 <div class="{% if page.wide %}wide{% else %}reading{% endif %}">
   <header class="page-head">
     {% if page.eyebrow %}<div class="eyebrow">{{ page.eyebrow }}</div>{% endif %}
-    <h1>{{ page.title | escape }}</h1>
-    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+    <h1 data-zh="{{ cn.title | escape }}">{{ page.title | escape }}</h1>
+    {% if page.lede %}<p class="lede" data-zh="{{ cn.lede | escape }}">{{ page.lede }}</p>{% endif %}
     {% if page.download %}
       <a class="text-link download" href="{{ page.download | relative_url }}" download>
-        {% include icon.html name="download" %} Download PDF ({{ page.download_date }})
+        {% include icon.html name="download" %} <span data-zh="下载英文 PDF（2026 年 8 月）">Download PDF ({{ page.download_date }})</span>
       </a>
     {% endif %}
   </header>
-  <div{% unless page.wide %} class="prose"{% endunless %}>{{ content }}</div>
+  <div{% unless page.wide %} class="prose" id="article-body"{% endunless %}>{{ content }}</div>
+  {% if key == 'research' %}
+    <template id="article-zh">{% include research-zh.html %}</template>
+  {% elsif page.url == '/404.html' %}
+    <template id="article-zh"><p>链接可能已过期。请<a href="{{ '/publications/' | relative_url }}">搜索论文</a>或<a href="{{ '/' | relative_url }}">返回主页</a>。</p></template>
+  {% endif %}
 </div>

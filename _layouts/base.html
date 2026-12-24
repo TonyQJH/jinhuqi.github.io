@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" id="top">
+<html lang="en" id="top" data-index="{{ '/site-index.json' | relative_url }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,22 @@
   <script>
     const root = document.documentElement;
     root.classList.add('js');
-    let theme;
-    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    let theme, language;
+    try {
+      theme = localStorage.getItem('jq-theme');
+      language = localStorage.getItem('jq-lang');
+    } catch {}
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (requested === 'zh' || requested === 'en') language = requested;
+    root.lang = language === 'zh' ? 'zh-CN' : 'en';
     root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
+  {% assign current_key = page.url | split: '/' | last %}
+  {% assign local_title = site.data.chinese[current_key].title | default: site.data.papers[current_key].title_zh | default: page.title %}
+  {% assign has_experiment = false %}
+  {% if page.url == '/' or page.url == '/publications/' or current_key == '2026-12-18-memory' %}
+    {% assign has_experiment = true %}
+  {% endif %}
   {% capture page_title %}{% if page.url == '/' %}{{ site.author.name }} ({{ site.author.chinese_name }}) · LLM Agents at CUHK{% else %}{{ page.title }} · {{ site.author.name }}{% endif %}{% endcapture %}
   {% assign desc = page.description | default: page.summary | default: page.excerpt | default: page.lede | default: site.description | strip_html | strip_newlines | truncate: 180 | escape %}
   {% assign canonical = page.url | absolute_url %}
@@ -25,7 +37,7 @@
     </script>
     {% endif %}
   {% endif %}
-  <title>{{ page_title | escape }}</title>
+  <title data-zh="{% if page.url == '/' %}齐金虎 Jinhu Qi · 香港中文大学{% else %}{{ local_title | escape }} · 齐金虎{% endif %}">{{ page_title | escape }}</title>
   <meta name="description" content="{{ desc }}">
   <meta name="author" content="{{ site.author.name }}">
   <link rel="canonical" href="{{ canonical }}">
@@ -68,33 +80,51 @@
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/art/jq.svg' | relative_url }}">
   <link rel="preload" as="font" href="{{ '/assets/fonts/inter.woff2' | relative_url }}" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="{{ '/assets/fonts/newsreader.woff2' | relative_url }}" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-  {% if page.url == '/' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">{% endif %}
-  {% if page.url == '/cv/' %}<link rel="stylesheet" href="{{ '/assets/css/cv.css' | relative_url }}">{% endif %}
-  <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+  {% assign version = site.time | date: '%s' %}
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ version }}">
+  {% if page.url == '/' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ version }}">{% endif %}
+  {% if page.url == '/cv/' %}<link rel="stylesheet" href="{{ '/assets/css/cv.css' | relative_url }}?v={{ version }}">{% endif %}
+  {% if page.url == '/card/' %}<link rel="stylesheet" href="{{ '/assets/css/card.css' | relative_url }}?v={{ version }}">{% endif %}
+  {% if page.url == '/publications/' %}<link rel="stylesheet" href="{{ '/assets/css/galaxy.css' | relative_url }}?v={{ version }}">{% endif %}
+  <script defer src="{{ '/assets/js/site.js' | relative_url }}?v={{ version }}"></script>
+  {% if has_experiment %}
+    <link rel="stylesheet" href="{{ '/assets/css/experiment.css' | relative_url }}?v={{ version }}">
+    <script defer src="{{ '/assets/js/experiment.js' | relative_url }}?v={{ version }}"></script>
+  {% endif %}
+  {% if page.url == '/' %}<script defer src="{{ '/assets/js/landscape.js' | relative_url }}?v={{ version }}"></script>{% endif %}
+  {% if page.url == '/publications/' %}<script defer src="{{ '/assets/js/galaxy.js' | relative_url }}?v={{ version }}"></script>{% endif %}
+  {% if page.url == '/card/' %}<script defer src="{{ '/assets/js/card.js' | relative_url }}?v={{ version }}"></script>{% endif %}
+  {% if page.url == '/' or page.url == '/publications/' %}
+    <script id="citation-data" type="application/json"{% if jekyll.environment == "production" %} data-source="https://raw.githubusercontent.com/TonyQJH/jinhuqi.github.io/master/_data/citations.json"{% endif %}>{{ site.data.citations | jsonify }}</script>
+    <script defer src="{{ '/assets/js/citations.js' | relative_url }}?v={{ version }}"></script>
+  {% endif %}
   {% feed_meta %}
 </head>
 <body>
-<a href="#main" class="skip">Skip to content</a>
+<a href="#main" class="skip" data-zh="跳至正文">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="{{ '/' | relative_url }}">
       <img src="{{ '/assets/art/jq.svg' | relative_url }}" width="42" height="32" alt="">
       {{ site.author.name }}
     </a>
-    <nav class="site-nav" id="navigation" aria-label="Main">
+    <nav class="site-nav" id="navigation" aria-label="Main" data-label-zh="主导航">
       {% for item in site.data.navigation.main %}
-        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.collection and page.collection == item.collection %} aria-current="location"{% endif %}>{{ item.title }}</a>
+        <a href="{{ item.url | relative_url }}" data-zh="{{ item.zh }}"{% if page.url == item.url %} aria-current="page"{% elsif item.collection and page.collection == item.collection %} aria-current="location"{% endif %}>{{ item.title }}</a>
       {% endfor %}
     </nav>
     <div class="tools">
       <a class="cv-link" href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>
-        {% include icon.html name="paper" %} CV
+        {% include icon.html name="paper" %} <span data-zh="简历">CV</span>
       </a>
-      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+      <button type="button" id="open-search" class="icon-button" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog" aria-label="Search site" data-label-zh="搜索全站">
+        {% include icon.html name="search" %}<kbd>⌘ K</kbd>
+      </button>
+      <button type="button" id="language" class="icon-button" aria-label="切换到中文" data-label-zh="Switch to English" data-zh="EN">中文</button>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" data-label-zh="深色模式" aria-pressed="false">
         {% include icon.html name="moon" %}{% include icon.html name="sun" %}
       </button>
-      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" data-label-zh="导航菜单" aria-controls="navigation" aria-expanded="false">
         {% include icon.html name="menu" %}{% include icon.html name="close" %}
       </button>
     </div>
@@ -103,16 +133,19 @@
 <main id="main" class="wrap{% if page.url == '/' %} home{% endif %}" tabindex="-1">
   {{ content }}
 </main>
+{% include search.html %}
+{% if has_experiment %}{% include experiment.html %}{% endif %}
 <footer class="site-footer">
   <div class="wrap">
     <span>© {{ site.time | date: '%Y' }} {{ site.author.name }}</span>
     <div class="footer-links">
       <a href="mailto:{{ site.author.academic_email }}">{{ site.author.academic_email }}</a>
-      <a href="{{ site.author.googlescholar | escape }}">Scholar</a>
+      <a href="{{ '/card/' | relative_url }}" data-zh="学术名片">Contact card</a>
+      <a href="{{ site.author.googlescholar | escape }}" data-zh="谷歌学术">Scholar</a>
       <a href="https://github.com/{{ site.author.github }}">GitHub</a>
       <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>
     </div>
-    <a href="#top" class="icon-button" aria-label="Back to top">{% include icon.html name="up" %}</a>
+    <a href="#top" class="icon-button" aria-label="Back to top" data-label-zh="返回顶部">{% include icon.html name="up" %}</a>
   </div>
 </footer>
 </body>

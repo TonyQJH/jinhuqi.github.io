@@ -6,24 +6,30 @@ permalink: /publications/
 wide: true
 ---
 
-<div class="library">
+<div class="library" id="galaxy">
   <div class="filters">
-    <div class="categories" role="group" aria-label="Publication type">
-      <button type="button" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" data-filter="conferences" aria-pressed="false" aria-label="Conferences and workshops">Conferences<span> &amp; workshops</span></button>
-      <button type="button" data-filter="manuscripts" aria-pressed="false">Journals</button>
-      <button type="button" data-filter="preprints" aria-pressed="false">Preprints</button>
+    <div class="categories" role="group" aria-label="Publication type" data-label-zh="论文类型">
+      <button type="button" data-filter="all" aria-pressed="true" data-zh="全部">All</button>
+      <button type="button" data-filter="conferences" aria-pressed="false" aria-label="Conferences and workshops" data-label-zh="会议及研讨会" data-zh="会议及研讨会">Conferences<span> &amp; workshops</span></button>
+      <button type="button" data-filter="manuscripts" aria-pressed="false" data-zh="期刊">Journals</button>
+      <button type="button" data-filter="preprints" aria-pressed="false" data-zh="预印本">Preprints</button>
     </div>
     <label class="search">
       {% include icon.html name="search" %}
-      <input id="paper-query" type="search" aria-label="Search by title, author, venue or year" placeholder="Title, author, venue, year">
+      <input id="paper-query" type="search" aria-label="Search by title, author, venue or year" data-label-zh="搜索论文、作者、会议或年份" placeholder="Title, author, venue, year" data-placeholder-zh="标题、作者、会议或年份">
     </label>
   </div>
   <div class="library-meta">
+    <div class="view-switch js-only" role="group" aria-label="View" data-label-zh="浏览模式">
+      <button type="button" aria-pressed="true" data-view="list" aria-controls="paper-list">{% include icon.html name="list" %} <span data-zh="列表">List</span></button>
+      <button type="button" aria-pressed="false" data-view="galaxy" aria-controls="sky-panel">{% include icon.html name="galaxy" %} <span data-zh="论文星系">Galaxy</span></button>
+    </div>
     <span role="status" id="result-count">{{ site.publications.size }} works</span>
-    <a class="text-link" href="{{ site.author.googlescholar | escape }}">Google Scholar {% include icon.html name="external" %}</a>
+    <a class="text-link" href="{{ site.author.googlescholar | escape }}"><span data-zh="谷歌学术">Google Scholar</span> {% include icon.html name="external" %}</a>
   </div>
 
+  {% include galaxy.html %}
+  <div id="paper-list">
   {% assign years = site.publications | sort: "date" | reverse | group_by_exp: "paper", "paper.date | date: '%Y'" %}
   {% for year in years %}
     <section class="year-group">
@@ -35,8 +41,9 @@ wide: true
       </div>
     </section>
   {% endfor %}
+  </div>
   <div id="no-results" hidden>
-    <p>No papers match this search.</p>
-    <button type="button" class="text-link">Clear search and filters {% include icon.html name="right" %}</button>
+    <p data-zh="没有匹配的论文。">No papers match this search.</p>
+    <button type="button" class="text-link"><span data-zh="清空搜索与筛选">Clear search and filters</span> {% include icon.html name="right" %}</button>
   </div>
 </div>

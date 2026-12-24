@@ -10,9 +10,10 @@ list and citations. The fonts and illustrations are served locally.
 - Edit `_pages/about.md` for the short bio and `_data/news.yml` for news (newest
   month first). The three peaks link to `context`, `planning` and `verification`
   in `_pages/research.md`.
-- `_data/citations.yml` is a dated snapshot of the [Scholar profile](https://scholar.google.com/citations?user=chfNrdYAAAAJ).
-  Copy the total, both indices and each year's bar independently. Scholar's
-  overall count is not necessarily the sum of the displayed years.
+- `_data/citations.json` holds the last verified [Scholar profile](https://scholar.google.com/citations?user=chfNrdYAAAAJ)
+  snapshot. Scholar's overall count is not necessarily the sum of the years.
+  The `papers` keys match publication filenames; `id` is the part of
+  `citation_for_view` after the colon. `null` is an unreported count, not zero.
 - Add a paper in `_publications/` with a stable `/publication/YYYY-MM-DD-slug`
   permalink. Preserve the permalink when a preprint is accepted. Use `preprints`,
   `conferences` (including workshops) or `manuscripts` (journals) for `category`.
@@ -22,11 +23,41 @@ list and citations. The fonts and illustrations are served locally.
   `selected` specifies homepage display order, starting at zero. Set `art`
   to the corresponding SVG filename. For accepted work with an arXiv version,
   `forthcoming: true` keeps the arXiv citation until proceedings are published.
+- `_data/papers.yml` uses the same keys for bilingual takeaways, Chinese
+  descriptions and the research galaxy. Set a unique short `label`, a `topic`,
+  `[x,y]` percentages and any related labels. Each undirected edge is declared
+  only once. These editorial relationships do not represent citations.
+- The UI language is remembered locally. `?lang=zh` and `?lang=en` override it.
+  Chinese reading versions live in `_data/chinese.yml`, `_data/papers.yml` and
+  `_includes/research-zh.html`. News, CV and menu translations sit beside the
+  English data. The search index is built at `/site-index.json`.
+- Share `/card/` at events. Its vCard is generated from public academic contact
+  fields only. If the primary URL changes, regenerate `assets/art/contact-qr.png`
+  with the absolute `/card/` URL and a four-module white quiet zone.
 - Projects, talks and courses live in `_portfolio/`, `_talks/` and `_teaching/`.
   A `featured: true` project appears above earlier work.
 - Layouts and shared components are in `_layouts/` and `_includes/`. Styling is
   in `assets/css/`, artwork in `assets/art/` and interactions in `assets/js/site.js`.
   The OFL licenses for Inter and Newsreader are included with the fonts.
+  The journey uses the [Oregon](https://www.uoregon.edu/favicon.svg),
+  [USC Viterbi](https://viterbischool.usc.edu/wp-content/uploads/2021/11/cropped-Site-Icon-300x300.jpg)
+  and [CUHK](https://www.cuhk.edu.hk/sites/default/files/favicon-96x96_3.png)
+  site marks to identify affiliations. The Hunyuan icon includes its MIT notice.
+
+## Citation updates
+
+The `Refresh Scholar citations` GitHub Actions workflow runs Mondays at 02:17 UTC
+and can be dispatched manually. It reads one public profile page, checks the
+author, year series and known paper IDs, and commits only the verified JSON.
+If Scholar rate limits the request, presents a verification page or merges a
+record, the workflow fails without writing new counts. Inspect the public
+profile and update the IDs in the snapshot if necessary.
+
+The static sites render bundled data and check the source repository's public
+JSON for newer values on the home and publications pages. No credentials are
+needed by the browser. Before editing or releasing, pull any scheduled commits
+with `git pull --ff-only`. Test the parser offline with
+`bundle exec ruby _scripts/test-citations.rb`.
 
 ## Curriculum vitae
 

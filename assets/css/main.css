@@ -46,6 +46,15 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html[lang="en"] .zh-only, html[lang="zh-CN"] .en-only, html:not(.js) .js-only,
+html:not(.js) #language, html:not(.js) #open-search { display: none !important; }
+html[lang="zh-CN"] {
+  --sans: Inter, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --serif: Newsreader, "Songti SC", "Noto Serif CJK SC", STSong, serif;
+}
+html[lang="zh-CN"] :is(h1, h2, h3, .prose, .bio) { letter-spacing: 0; }
+html[lang="zh-CN"] :is(h2, h3, .page-head h1) { line-height: 1.38; }
+html[lang="zh-CN"] :is(.bio, .prose) { line-height: 1.95; }
 html { scroll-padding-top: calc(var(--bar) + 1.75rem); -webkit-text-size-adjust: 100%; }
 body {
   display: flex;
@@ -130,7 +139,7 @@ a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 }
 .brand:hover { color: var(--blue); text-decoration: none; }
 [data-theme="dark"] .brand img { filter: brightness(1.5) saturate(.7); }
-.site-nav { gap: clamp(1.15rem, 2.35vw, 2.2rem); }
+.site-nav { gap: clamp(1rem, 1.85vw, 1.85rem); }
 .site-nav a {
   color: var(--text);
   font-size: .925rem;
@@ -147,7 +156,18 @@ a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
   height: 2px;
   background: currentColor;
 }
-.tools { gap: 1rem; margin-left: clamp(1.5rem, 3.3vw, 3rem); margin-right: -.55rem; }
+.tools { gap: .42rem; margin-left: clamp(1rem, 2.6vw, 2.6rem); margin-right: -.55rem; }
+#language { font-size: .9rem; font-weight: 580; }
+#open-search { width: auto; gap: .38rem; padding-inline: .6rem; border-radius: .54rem; }
+kbd {
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  border-radius: .3rem;
+  font: 500 .78rem/1.5 var(--mono);
+  padding: .03rem .25rem;
+  white-space: nowrap;
+}
 .cv-link {
   border: 1px solid var(--line);
   padding: .54rem .84rem;
@@ -207,6 +227,11 @@ th { background: var(--tint); }
 .paper { padding-block: 1.7rem; }
 .paper:not([hidden]) ~ .paper { border-top: 1px solid var(--rule); }
 .paper-body { min-width: 0; }
+.finding { margin: .6rem 0 .15rem; font-size: .96rem; line-height: 1.62; }
+.item-head .finding { margin-top: 1.2rem; font-size: 1.09rem; }
+.original-title { font-size: 1rem; color: var(--muted); margin: .9rem 0 0; }
+.paper-links .demo-button { color: var(--blue); }
+.paper-links .demo-button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .venue { display: flex; flex-wrap: wrap; align-items: center; row-gap: .3rem; color: var(--blue); line-height: 1.4; font-weight: 620; font-size: .855rem; }
 .preprint { color: var(--muted); }
 .award { color: var(--oral); }
@@ -282,6 +307,24 @@ dialog pre { max-height: 50vh; white-space: pre-wrap; overflow-wrap: anywhere; f
 .copy-row { color: var(--muted); font-size: .88rem; }
 .copy-row button { flex: none; }
 
+#site-search {
+  padding: 0;
+  margin: min(15vh, 8rem) auto auto;
+  width: min(42rem, calc(100% - 2rem));
+  max-height: 80dvh;
+}
+.command-query, .command-help, #command-results a { display: flex; align-items: center; gap: .85rem; }
+.command-query { padding: .72rem 1rem .72rem 1.3rem; border-bottom: 1px solid var(--rule); }
+.command-query input { background: none; flex: 1; min-width: 0; font-size: 1.08rem; border: 0; outline: 0; }
+.command-query:focus-within { border-color: var(--blue); }
+.command-status { margin: 1rem 1.4rem .5rem; color: var(--muted); font-size: .86rem; }
+#command-results { max-height: min(51dvh, 25rem); overflow: auto; padding: 0 .65rem .7rem; }
+#command-results a { border-radius: .52rem; min-height: 3rem; padding: .72rem .8rem; color: var(--ink); line-height: 1.45; font-size: .955rem; }
+#command-results a[aria-selected="true"] { background: var(--wash); color: var(--blue); text-decoration: none; }
+#command-results small { color: var(--muted); flex: 0 0 3.5rem; font-size: .78rem; }
+.command-help { color: var(--muted); font-size: .77rem; flex-wrap: wrap; padding: .8rem 1.4rem; border-top: 1px solid var(--rule); }
+.command-help kbd { display: inline-block; }
+
 /* Projects, talks and teaching */
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .project { position: relative; border: 1px solid var(--rule); border-radius: 1rem; padding: 1.6rem; transition: border-color .2s; }
@@ -303,19 +346,23 @@ dialog pre { max-height: 50vh; white-space: pre-wrap; overflow-wrap: anywhere; f
 .footer-links a { color: inherit; }
 .footer-links a:hover { color: var(--blue); }
 
+@media (max-width: 73rem) {
+  #open-search kbd { display: none; }
+  .site-nav { gap: .95rem; }
+}
 @media (max-width: 64rem) {
   :root { --edge: 4vw; }
   .site-nav { gap: 1rem; }
-  .tools { gap: .6rem; margin-left: 1.5rem; }
+  .tools { gap: .2rem; margin-left: 1rem; }
   .year-group { grid-template-columns: 6.5rem minmax(0, 1fr); }
   .search { flex: 1 1 17rem; }
 }
-@media (max-width: 56rem) {
+@media (max-width: 62rem) {
   :root { --bar: 4.25rem; --edge: clamp(1.2rem, 5vw, 2.5rem); }
   .site-header .wrap { flex-wrap: wrap; }
   .brand { font-size: 1.1rem; gap: .55rem; }
   .brand img { width: 2.2rem; }
-  .tools { margin-left: .5rem; gap: .4rem; }
+  .tools { margin-left: .4rem; gap: .1rem; }
   .cv-link { padding: .5rem .72rem; }
   .js #menu { display: inline-flex; }
   .site-nav { order: 3; width: 100%; flex-wrap: wrap; gap: .3rem 1.5rem; padding-bottom: 1rem; }
@@ -357,13 +404,24 @@ dialog pre { max-height: 50vh; white-space: pre-wrap; overflow-wrap: anywhere; f
   dialog { padding: 1rem; }
 }
 @media (max-width: 32rem) {
+  .brand { font-size: 0; gap: 0; }
+  .brand img { width: 2.4rem; }
+  .tools { gap: .28rem; }
+  .command-help { display: none; }
+  #site-search { margin-top: 1.5rem; }
+  .command-query { padding: .55rem .6rem .55rem 1rem; gap: .6rem; }
+  .command-query input { font-size: 1rem; }
+  #command-results a { font-size: .9rem; gap: .65rem; }
+  #command-results small { flex-basis: 3rem; }
   .categories button span { display: none; }
   .categories button { padding-inline: clamp(.28rem, calc(7vw - 1.1rem), .75rem); }
 }
 @media (max-width: 23rem) {
-  .brand { gap: .32rem; font-size: 1rem; }
+  .brand { gap: 0; }
   .brand img { width: 1.85rem; }
-  .tools { gap: .1rem; }
+  .tools { gap: 0; }
+  .tools .icon-button { width: 2.4rem; }
+  .cv-link .icon { display: none; }
   .cv-link { padding: .43rem .6rem; }
   .categories button { font-size: .83rem; }
 }

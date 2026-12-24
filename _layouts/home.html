@@ -10,78 +10,89 @@ layout: base
       </div>
       <h1 id="name">{{ site.author.name }} <span lang="zh-Hans">{{ site.author.chinese_name }}</span></h1>
       <div class="affiliation">
-        <p>{% include phd-year.html %} in <abbr title="Computer Science and Engineering">CSE</abbr></p>
-        <a href="https://www.cuhk.edu.hk/english/">{{ site.author.employer }}</a>
+        <p>{% include phd-year.html %}<span class="en-only"> in <abbr title="Computer Science and Engineering">CSE</abbr></span><span class="zh-only"> · 计算机科学与工程</span></p>
+        <a href="https://www.cuhk.edu.hk/english/" data-zh="香港中文大学">{{ site.author.employer }}</a>
       </div>
     </div>
-    <div class="bio">{{ content }}</div>
+    <div class="bio en-only">{{ content }}</div>
+    <div class="bio zh-only"><p>我在<a href="{{ site.author.lab }}"> MISC 实验室</a>研究<strong>可靠的语言智能体</strong>，导师是 <a href="{{ site.author.advisor }}">Irwin King 教授</a>。我关心智能体如何分辨相互矛盾的记忆、遵循长对话中的指令，并在行动前验证计划。</p></div>
     <div class="appointments">
-      <a href="{{ site.author.hunyuan }}"><img width="19" height="19" src="{{ '/assets/art/hunyuan.svg' | relative_url }}" alt="">Intern at Tencent Hunyuan</a>
-      <a href="{{ '/cv/' | relative_url }}#industry">Advisor at AgentecFusion</a>
+      <a href="{{ site.author.hunyuan }}"><img width="19" height="19" src="{{ '/assets/art/hunyuan.svg' | relative_url }}" alt=""><span data-zh="腾讯混元 · 实习生">Intern at Tencent Hunyuan</span></a>
+      <a href="{{ '/cv/' | relative_url }}#industry" data-zh="AgentecFusion · 顾问">Advisor at AgentecFusion</a>
     </div>
     <div class="social">
-      <a class="primary" aria-label="Email" href="mailto:{{ site.author.academic_email }}">{% include icon.html name="mail" %} <span>Email</span></a>
-      <a href="{{ site.author.googlescholar | escape }}">{% include icon.html name="scholar" %} Google Scholar</a>
+      <a class="primary" aria-label="Email" data-label-zh="发邮件" href="mailto:{{ site.author.academic_email }}">{% include icon.html name="mail" %} <span data-zh="邮件">Email</span></a>
+      <a href="{{ site.author.googlescholar | escape }}">{% include icon.html name="scholar" %} <span data-zh="谷歌学术">Google Scholar</span></a>
       <a class="profile" aria-label="GitHub" href="https://github.com/{{ site.author.github }}">{% include icon.html name="github" %} <span>GitHub</span></a>
       <a class="profile" aria-label="LinkedIn" href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">{% include icon.html name="linkedin" %} <span>LinkedIn</span></a>
     </div>
   </div>
-  <nav class="landscape" aria-label="Explore my research">
-    <img src="{{ '/assets/art/landscape.webp' | relative_url }}" width="1440" height="880" alt="" fetchpriority="high">
-    <svg class="route" viewBox="0 0 720 440" fill="none" aria-hidden="true">
-      <path d="M164 180C225 175 245 38 389 52S509 127 562 159"/>
-    </svg>
-    <a class="peak context" href="{{ '/research/' | relative_url }}#context"><span>Context</span></a>
-    <a class="peak planning" href="{{ '/research/' | relative_url }}#planning"><span>Planning</span></a>
-    <a class="peak verification" href="{{ '/research/' | relative_url }}#verification"><span>Verification</span></a>
+  <nav class="landscape" aria-label="Explore my research" data-label-zh="探索研究方向">
+    <div class="terrain">
+      <img src="{{ '/assets/art/landscape.webp' | relative_url }}" width="1440" height="880" alt="" fetchpriority="high">
+      <svg class="route" viewBox="0 0 720 440" fill="none" aria-hidden="true">
+        <path id="ridge-path" d="M164 180C225 175 245 38 389 52S509 127 562 159"/>
+        {% for i in (1..3) %}
+          <g class="pulse">
+            <circle r="8" opacity=".17"/><circle r="3.4"/>
+            <animateMotion dur="9s" begin="-{{ i | times: 3 }}s" repeatCount="indefinite"><mpath href="#ridge-path"/></animateMotion>
+          </g>
+        {% endfor %}
+      </svg>
+      {% include peak.html key="context" label="Context" zh="上下文" paper="2026-12-18-memory" %}
+      {% include peak.html key="planning" label="Planning" zh="规划" paper="2026-08-10-trek" %}
+      {% include peak.html key="verification" label="Verification" zh="验证" paper="2026-07-01-cca" %}
+    </div>
+    <button class="motion-toggle js-only" type="button" aria-label="Pause animation" data-label-zh="暂停动画" aria-pressed="false">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path class="pause-icon" d="M5 4h3v12H5zm7 0h3v12h-3z"/><path class="play-icon" d="m5 3 12 7-12 7z"/></svg>
+    </button>
   </nav>
 </section>
 
 <div class="home-columns">
   <section aria-labelledby="selected">
     <div class="section-heading">
-      <h2 id="selected">Selected Publications</h2>
-      <a class="text-link" href="{{ '/publications/' | relative_url }}">View all {% include icon.html name="right" %}</a>
+      <h2 id="selected" data-zh="精选论文">Selected Publications</h2>
+      <a class="text-link" href="{{ '/publications/' | relative_url }}"><span data-zh="全部论文">View all</span> {% include icon.html name="right" %}</a>
     </div>
     {% assign selected = site.publications | where_exp: "paper", "paper.selected" | sort: "selected" %}
     {% for paper in selected %}
       {% include paper.html paper=paper featured=true %}
     {% endfor %}
+    <a class="text-link galaxy-link js-only" href="{{ '/publications/' | relative_url }}#galaxy">
+      {% include icon.html name="galaxy" %} <span data-zh="在论文星系中探索研究关联">Explore the research galaxy</span> {% include icon.html name="right" %}
+    </a>
   </section>
 
   <aside>
     {% include citations.html %}
     <section aria-labelledby="news">
-      <div class="section-heading"><h2 id="news">News</h2></div>
+      <div class="section-heading"><h2 id="news" data-zh="动态">News</h2></div>
       <ol class="timeline">
         {% for event in site.data.news limit: 5 %}
-          <li>
-            <time datetime="{{ event.month | date: '%Y-%m' }}">{{ event.month | date: "%b %Y" }}</time>
-            {{ event.text | markdownify }}
-          </li>
+          {% include news-event.html event=event %}
         {% endfor %}
       </ol>
       {% if site.data.news.size > 5 %}
       <details class="archive">
-        <summary class="text-link">Earlier news {% include icon.html name="down" %}</summary>
+        <summary class="text-link"><span data-zh="更早动态">Earlier news</span> {% include icon.html name="down" %}</summary>
         <ol class="timeline">
           {% for event in site.data.news offset: 5 %}
-            <li>
-              <time datetime="{{ event.month | date: '%Y-%m' }}">{{ event.month | date: "%b %Y" }}</time>
-              {{ event.text | markdownify }}
-            </li>
+            {% include news-event.html event=event %}
           {% endfor %}
         </ol>
       </details>
       {% endif %}
     </section>
     <section class="service" aria-labelledby="service">
-      <h2 id="service">Academic Service</h2>
-      <p>I review for ICML, ICLR, ACL, EMNLP, KDD, and AAAI.</p>
+      <h2 id="service" data-zh="学术服务">Academic Service</h2>
+      <p data-zh="为 ICML、ICLR、ACL、EMNLP、KDD 和 AAAI 审稿。">I review for ICML, ICLR, ACL, EMNLP, KDD, and AAAI.</p>
       <div>
-        <a class="text-link" href="{{ '/teaching/' | relative_url }}">Teaching {% include icon.html name="right" %}</a>
-        <a class="text-link" href="{{ '/talks/' | relative_url }}">Talks {% include icon.html name="right" %}</a>
+        <a class="text-link" href="{{ '/teaching/' | relative_url }}"><span data-zh="教学经历">Teaching</span> {% include icon.html name="right" %}</a>
+        <a class="text-link" href="{{ '/talks/' | relative_url }}"><span data-zh="学术报告">Talks</span> {% include icon.html name="right" %}</a>
       </div>
     </section>
   </aside>
 </div>
+
+{% include journey.html %}

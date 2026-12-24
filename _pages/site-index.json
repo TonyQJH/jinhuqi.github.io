@@ -1,0 +1,19 @@
+---
+layout: null
+permalink: /site-index.json
+sitemap: false
+---
+[
+{% assign pages = site.data.navigation.shortcuts | concat: site.data.navigation.main %}
+{% for entry in pages %}
+  {"title":{{ entry.title | jsonify }},"zh":{{ entry.zh | jsonify }},"url":{{ entry.url | relative_url | jsonify }},"type":"page","keywords":{{ entry.keywords | default: "" | jsonify }}},
+{% endfor %}
+{% assign documents = site.publications | reverse | concat: site.portfolio | concat: site.talks | concat: site.teaching %}
+{% for entry in documents %}
+  {% assign key = entry.url | split: "/" | last %}
+  {% assign info = site.data.papers[key] %}
+  {% assign cn = site.data.chinese[key] %}
+  {% capture keywords %}{{ info.label }} {{ info.finding }} {{ info.finding_zh }} {{ info.detail_zh }} {{ entry.award }} {{ entry.authors }} {{ entry.venue }} {{ entry.venue_short }} {{ entry.date | date: "%Y" }} {{ cn.venue }} {{ cn.body }} {{ entry.content | strip_html }}{% endcapture %}
+  {"title":{{ entry.title | jsonify }},"zh":{{ info.title_zh | default: cn.title | default: entry.title | jsonify }},"url":{{ entry.url | relative_url | jsonify }},"type":{{ entry.collection | jsonify }},"keywords":{{ keywords | normalize_whitespace | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]

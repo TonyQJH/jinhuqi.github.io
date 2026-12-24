@@ -13,22 +13,26 @@ wide: true
 
 <div class="projects">
 {% for item in current %}
+  {% assign key = item.url | split: '/' | last %}
+  {% assign cn = site.data.chinese[key] %}
   <article class="project">
     {% if item.art %}<img src="{{ '/assets/art/' | append: item.art | relative_url }}" alt="" width="176" height="126">{% endif %}
-    <div class="eyebrow">{{ item.date | date: "%b %Y" }} · {{ item.tags | first }}</div>
-    <h2><a href="{{ item.url | relative_url }}">{{ item.title }} {% include icon.html name="right" %}</a></h2>
-    <p>{{ item.summary }}</p>
+    <div class="eyebrow" data-zh="{{ item.date | date: '%Y 年 %m 月' }} · {{ cn.topic }}">{{ item.date | date: "%b %Y" }} · {{ item.tags | first }}</div>
+    <h2><a href="{{ item.url | relative_url }}"><span data-zh="{{ cn.title }}">{{ item.title }}</span> {% include icon.html name="right" %}</a></h2>
+    <p data-zh="{{ cn.summary }}">{{ item.summary }}</p>
   </article>
 {% endfor %}
 </div>
 
 {% if earlier.size > 0 %}
-<h2>Earlier work</h2>
+<h2 data-zh="早期研究">Earlier work</h2>
 <ul class="entries">
 {% for item in earlier %}
+  {% assign key = item.url | split: '/' | last %}
+  {% assign cn = site.data.chinese[key] %}
   <li>
-    <p class="entry-title"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></p>
-    <p class="entry-meta">{{ item.date | date: "%b %Y" }} · {{ item.summary }}</p>
+    <p class="entry-title"><a data-zh="{{ cn.title }}" href="{{ item.url | relative_url }}">{{ item.title }}</a></p>
+    <p class="entry-meta" data-zh="{{ item.date | date: '%Y 年 %m 月' }} · {{ cn.summary }}">{{ item.date | date: "%b %Y" }} · {{ item.summary }}</p>
   </li>
 {% endfor %}
 </ul>

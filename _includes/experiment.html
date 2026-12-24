@@ -1,0 +1,27 @@
+<dialog id="experiment" aria-labelledby="experiment-title">
+  <form method="dialog">
+    <span class="lab-label" data-zh="对话记忆 · 日期互换实验">Conversational memory · Date swap</span>
+    <button class="icon-button" aria-label="Close experiment" data-label-zh="关闭实验">{% include icon.html name="close" %}</button>
+  </form>
+  <h2 id="experiment-title" data-zh="哪条记忆更早？">Which memory came first?</h2>
+  <p class="scenario" data-zh="同一个人留下了两条咖啡配方记录。请只根据日期判断，别被展示顺序影响。">Two coffee notes from the same person. Look at the dates, not the order of the notes.</p>
+  <div class="memory-notes">
+    <div><time></time><span data-zh="每勺咖啡，我用 6 盎司水。">I use 6 oz of water per scoop of coffee.</span></div>
+    <div><time></time><span data-zh="每勺咖啡，我用 5 盎司水。">I use 5 oz of water per scoop of coffee.</span></div>
+  </div>
+  <fieldset>
+    <legend data-zh="最初，每勺咖啡用了多少水？">How much water did I use per scoop originally?</legend>
+    <button type="button" class="answer" value="6" data-zh="6 盎司">6 oz</button>
+    <button type="button" class="answer" value="5" data-zh="5 盎司">5 oz</button>
+  </fieldset>
+  <p class="feedback" role="status" aria-live="polite"></p>
+  <button class="primary" type="button" data-swap hidden>{% include icon.html name="swap" %} <span data-zh="只交换日期">Swap only the dates</span></button>
+  <div class="lab-result" hidden>
+    <strong data-zh="文字没变，但正确答案变了。">Same words, different answer.</strong>
+    <p data-zh="论文还测试了「更早」和「更晚」两种问法。在 LongMemEval-S 的 32 组测试中，9 个打分器都没有完整答对任意一组的四种组合。找对消息和选对时间是两种能力。">The paper also asks for the later version. Across 32 LongMemEval-S histories, none of the nine scorers passed all four combinations on a single history. Finding evidence and picking the right version are different skills.</p>
+    <div>
+      <a class="text-link" href="https://arxiv.org/abs/2612.30091"><span data-zh="阅读论文">Read the paper</span> {% include icon.html name="external" %}</a>
+      <button type="button" class="text-link" data-restart data-zh="再试一次">Try again</button>
+    </div>
+  </div>
+</dialog>

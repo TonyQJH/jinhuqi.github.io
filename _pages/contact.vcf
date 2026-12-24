@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /card/jinhu-qi.vcf
+sitemap: false
+---
+{%- capture contact -%}
+BEGIN:VCARD
+VERSION:3.0
+N:Qi;Jinhu;;;
+FN:{{ site.author.name }}
+NICKNAME:{{ site.author.chinese_name }}
+ORG:{{ site.author.employer }};MISC Lab
+TITLE:Ph.D. Student in Computer Science and Engineering
+EMAIL;TYPE=INTERNET,WORK:{{ site.author.academic_email }}
+URL:{{ site.primary_url }}/
+END:VCARD
+{%- endcapture -%}
+{%- assign lf = '%0A' | url_decode -%}
+{%- assign crlf = '%0D%0A' | url_decode -%}
+{{- contact | append: lf | replace: lf, crlf -}}

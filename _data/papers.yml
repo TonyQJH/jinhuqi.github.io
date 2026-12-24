@@ -1,0 +1,188 @@
+# Keys are stable publication permalinks without /publication/. Positions are
+# percentages on the map. Edges describe related subject matter, not citations.
+2026-12-18-memory:
+  label: Memory
+  topic: context
+  position: [22, 34]
+  related: [QERA, CCA, EviPath]
+  title_zh: 什么时候重排序能解决对话记忆中的冲突？
+  finding: "A reranker can find the right conversation and still choose the wrong version of a fact."
+  finding_zh: 找到了相关对话，不代表重排序器能选对用户问的那个时间点。
+  detail_zh: |
+    一位用户在不同日期给出了同一事实的两个版本。如果助手答对了关于旧版本的问题，究竟是检索器理解了时间关系，还是它碰巧送来了正确的消息？
+
+    我们固定问题、候选消息和措辞，只交换两条记录的日期，并分别询问较早和较晚的版本。只有四种组合全部答对，才算真正通过测试。
+
+    在 LongMemEval-S 上，重排序让 470 道题中的正确答案从 287 个增加到 323 个。但在 32 组报告顺序测试中，9 个打分器没有一个能完整通过任何一组。把两条记录都交给阅读模型，反而能纠正许多错误。评估记忆时，应该分别衡量检索证据、选择正确版本和生成答案的能力。
+2026-10-26-qera:
+  label: QERA
+  topic: context
+  position: [12, 13]
+  related: [CCA]
+  title_zh: 先提问再回答：面向上下文学习的问题驱动证据推理架构
+  finding: "Asking targeted questions before drafting raised average task success from 14.6% to 21.0% on CL-bench Life."
+  finding_zh: 在 CL-bench Life 上，先围绕历史对话提问再作答，平均任务通过率从 14.6% 提高到 21.0%。
+  detail_zh: |
+    长对话的最后一句请求往往不是完整需求。用户可能在前几轮设定了规则，或希望助手列出所有符合某个条件的记录。
+
+    **QERA** 把请求拆成检查清单和需要从上下文回答的问题。模型阅读完整历史生成初稿，再用程序核验过的引文重新回答这些问题，最后局部修正。
+
+    在 405 道任务和四个模型上，最强对照方法的平均通过率为 18.2%。消融实验表明，主要收益来自起草答案之前的步骤。
+2026-10-03-spec2game:
+  label: Spec2Game
+  topic: evaluation
+  position: [43, 69]
+  related: [RECODE-H, Geometry, CCA]
+  title_zh: Spec2Game：大语言模型能否根据详细规范生成完整可玩的游戏？
+  finding: "Generated programs often ran, but models struggled to implement the specified rules and end conditions."
+  finding_zh: 代码能运行并不代表实现了完整规范，模型尤其容易遗漏交互规则和结束条件。
+  detail_zh: |
+    Spec2Game 包含 15 类游戏、150 个任务。每一类都有一个基准规范和九个只改变部分规则的变体。
+
+    我们结合代码、运行行为和视觉证据，对 14 个模型生成的 3,330 个项目进行评估。模型在表示游戏元素方面表现较好，但在交互规则、目标和终止条件上仍有明显困难。
+2026-10-01-bid-spo:
+  label: BID-SPO
+  topic: agents
+  position: [62, 22]
+  related: [CCA, KAware, EviPath]
+  title_zh: BID-SPO：把多智能体提示优化视为信息契约问题
+  finding: "Making handoffs explicit helps separate reasoning errors from incompatible inputs and outputs between agents."
+  finding_zh: 显式描述智能体之间的交接要求，可以区分推理错误和输入输出不匹配。
+  detail_zh: |
+    一个智能体可能正确解决了自己的子任务，却给下游传递了无法使用的结果。团队总分很难揭示这个区别。
+
+    **BID-SPO** 要求各智能体声明能提供什么、需要什么。通过基于竞价的 Shapley 值，分别估算任务贡献、下游接口适配程度和上游调整成本，让提示优化指向真正出问题的环节。
+2026-08-10-trek:
+  label: TREK
+  topic: agents
+  position: [86, 12]
+  related: [CCA, KAware, HAAF]
+  title_zh: TREK：面向复杂旅行规划的语言智能体推理与评测工具包
+  finding: "The strongest of 15 agents produced a fully feasible itinerary for only 46.2% of solvable trips."
+  finding_zh: 在有解的旅行规划任务上，15 个智能体中最好的一个也只能让 46.2% 的行程满足全部约束。
+  detail_zh: |
+    旅行计划里的航班、酒店和景点必须真实可订，时间上能衔接，总价不超预算，还要符合旅客未明说的偏好。单独满足每条要求并不等于整个行程可行。
+
+    **TREK** 提供 800 个任务，其中 533 个有解，267 个可证明无解。模拟知识库包含 375 座城市的 212,530 条记录，涵盖 13 类旅客。智能体通过带参数校验的工具接口行动。
+
+    评估器基于确定性规则，不依赖语言模型裁判。所有任务均有人类核验的参考解。15 个智能体的完整可行率中位数只有 6.6%，隐含需求是最普遍的瓶颈。
+2026-08-09-evipath:
+  label: EviPath
+  topic: retrieval
+  position: [40, 47]
+  related: [Tibet RAG, KAware]
+  title_zh: 从证据到轨迹：为检索增强生成智能体合成溯因推理路径
+  finding: "Training on 265,000 evidence-derived trajectories improved an 8B model’s exact match score by 14.7 percentage points."
+  finding_zh: 使用从证据反推的 26.5 万条轨迹训练后，8B 模型的精确匹配分数提高了 14.7 个百分点。
+  detail_zh: |
+    多跳问答数据通常只有问题、答案和证据，没有告诉模型什么时候检索、如何拆解问题以及如何决定下一步。对于小模型，稀疏奖励使正确轨迹很难从探索中产生。
+
+    **EviPath** 从已有证据反推可以执行的路径：先制定有依赖关系的子任务，再基于支持事实回答子问题，最后将轨迹整理为对话进行监督微调。
+
+    我参与了实验部署与分析、方法设计讨论、论文绘图和代码可行性评估。
+2026-08-08-haaf:
+  label: HAAF
+  topic: evaluation
+  position: [87, 60]
+  related: [Trust AI, KAware, RECODE-H]
+  title_zh: 超越孤立基准：让智能体可信度评测更具代表性
+  finding: "In a 13-model pilot, a 40-scenario subset largely preserved the full benchmark’s ranking (Kendall’s τ = 0.890)."
+  finding_zh: 在 13 个模型的试验中，40 个场景构成的子集基本保留了完整基准的排序，Kendall τ 为 0.890。
+  detail_zh: |
+    HAAF 把可信度拆成可靠性、鲁棒性、安全性、社会伦理和操作完整性，在一组有代表性的场景上评估整个智能体系统。
+
+    我们在共享的工具环境里，收集了 13 个模型在 100 个场景下的 2,600 条对照和干预轨迹。改进措施在 12 个系统上实现了迁移。场景由人工编写，相关权重仍需要真实部署数据校准。
+2026-07-15-geometric-collapse:
+  label: Geometry
+  topic: evaluation
+  position: [43, 88]
+  related: [Trust AI]
+  title_zh: 几何坍塌：视觉模型何时无法验证物理因果关系？
+  finding: "Physically inconsistent edges disrupted depth predictions up to 3.2 times more than energy-matched noise."
+  finding_zh: 物理上不合理的边缘线索对深度预测造成的干扰，最高达到同等能量噪声的 3.2 倍。
+  detail_zh: |
+    我们构造了视觉上明显、却不符合表面连续性和遮挡关系的边缘，检验模型能否拒绝与物理结构冲突的线索。
+
+    在 NYU Depth v2 与 KITTI 上，局部错误会传播到整个预测结果。即便准确知道受损区域，输出层面的修复也只能恢复 47%。对噪声稳定并不等于能验证物理合理性。
+2026-07-01-cca:
+  label: CCA
+  topic: context
+  position: [40, 12]
+  related: [EviPath]
+  title_zh: 编译而非记忆：用于上下文学习的上下文编译架构
+  finding: "Compiling instructions into explicit rules improved all four models on CL-bench without changing their weights."
+  finding_zh: 把长文档编译为显式规则，无需更新权重，就能提升四个模型在 CL-bench 上的表现。
+  detail_zh: |
+    长上下文学习要求模型同时提取规则、计划、生成和自检。只要漏掉一条规则，整道任务就可能失败。
+
+    **CCA** 先提取有类型的中间表示，再生成 Python 校验器，让推理模型依据清单作答，最后根据实际违规项修正初稿。
+
+    在 1,899 个任务上，Kimi K2.5 的通过率从 15.4% 提高到 21.4%。七组消融实验中，移除显式检查清单导致的跌幅最大，达到 3.07 个百分点。
+2026-06-09-kaware:
+  label: KAware
+  topic: agents
+  position: [82, 36]
+  related: [Trust AI]
+  title_zh: 从认知到行动：评测语言智能体的自我认知能力
+  finding: "Agents often called tools unnecessarily even when they said they could answer on their own."
+  finding_zh: 即使智能体判断自己能独立回答，它仍可能不必要地调用外部工具。
+  detail_zh: |
+    KAPRO 分别考察模型对自身能力的判断和自由行动时的真实行为。KAware 把任务分为需要外部资源、可以依赖内部知识，以及两者兼需的三类。
+
+    当模型本身已经具备足够信息时，判断与行动之间的差距尤其明显。
+2026-04-29-trustworthy-agentic-survey:
+  label: Trust AI
+  topic: evaluation
+  position: [62, 50]
+  related: [Stance, RECODE-H]
+  title_zh: 可信智能体综述：安全性、鲁棒性、隐私与系统安全
+  finding: "Mapping failures to perception, planning, action, reflection and learning shows where safeguards can intervene."
+  finding_zh: 按感知、规划、行动、反思和学习阶段梳理失效模式，有助于判断防护措施应该在哪一步介入。
+  detail_zh: |
+    这篇综述从智能体执行任务的完整流程出发，归纳安全性、鲁棒性、隐私和系统安全方面的研究。
+
+    我们把风险、评测指标、公开基准和对应的防护方法联系起来，帮助读者判断某个评测究竟覆盖了哪些环节，以及哪些问题仍未被测量。
+2026-04-24-recode-h:
+  label: RECODE-H
+  topic: agents
+  position: [85, 86]
+  related: [KAware]
+  title_zh: RECODE-H：基于交互式人工反馈的科研代码开发基准
+  finding: "On RECODE-H, richer feedback raised GPT-5’s recall from 29.4% to 71.6%."
+  finding_zh: 在 RECODE-H 上，更充分的反馈将 GPT-5 的召回率从 29.4% 提高至 71.6%。
+  detail_zh: |
+    科研代码开发通常是多轮过程。我们从真实论文和代码库构造 102 个任务，覆盖机器学习、自然语言处理、计算机视觉和计算科学，并用五级反馈控制帮助程度。
+
+    不少失败源于误解论文指令或缺乏专业知识，而非语法和集成错误。我参与了数据标注和论文逻辑审查。
+2025-04-28-llm-augmentation-stance:
+  label: Stance
+  topic: evaluation
+  position: [62, 75]
+  related: [Tibet LLM]
+  title_zh: 大语言模型数据增强对新冠错误信息立场检测的改善有限
+  finding: "LLM-generated examples offered little improvement over conventional augmentation for misinformation stance detection."
+  finding_zh: 在错误信息立场检测中，模型生成的训练样本相比传统数据增强方法并没有带来明显改善。
+  detail_zh: |
+    我们检验了一个常见假设：语言模型合成的数据能否帮助低资源文本分类？在新冠错误信息的立场检测任务上，实验没有显示出稳定的优势。
+
+    我负责分类框架、模型微调以及社交媒体数据的采集、去重、标注和分析。
+2024-09-20-tibet-rag:
+  label: Tibet RAG
+  topic: retrieval
+  position: [12, 57]
+  related: [Tibet LLM, Memory]
+  title_zh: 用检索增强生成提升西藏旅游大模型的准确性与个性化能力
+  finding: "Retrieving relevant tourism records before generation raised the answer quality score from 0.7429 to 0.9225."
+  finding_zh: 回答前检索相关旅游资料，生成质量评分从 0.7429 提高到 0.9225。
+  detail_zh: |
+    我们用 BERT 与 TF-IDF 表示旅游信息，并将向量存入 FAISS。检索到的景点记录为模型提供事实依据，减少了回答与真实资料不一致的问题。
+2024-06-01-tibet-llm-system:
+  label: Tibet LLM
+  topic: retrieval
+  position: [24, 79]
+  related: [EviPath]
+  title_zh: 基于大语言模型的西藏旅游景点信息生成系统
+  finding: "Domain fine-tuning increased structured information extraction accuracy from 47% to 98%."
+  finding_zh: 使用领域数据微调后，结构化信息抽取准确率从 47% 提高到 98%。
+  detail_zh: |
+    这个系统面向西藏旅游景点资料，先从自然语言描述中抽取结构化事实，再用于旅游信息生成。实验比较了领域微调前后模型提取信息的准确性。

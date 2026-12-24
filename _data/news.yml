@@ -1,32 +1,43 @@
 - month: 2026-12-01
   text: "Our [conversational memory paper](https://arxiv.org/abs/2612.30091) was selected for the **Best Paper Award** at the [DeepSearch Workshop at WSDM 2027](https://wsdm-agent.github.io/1st-DeepSearch-Workshop-WSDM-2027/index.html)."
+  zh: "我们的[对话记忆论文](https://arxiv.org/abs/2612.30091)入选 [WSDM 2027 DeepSearch 研讨会](https://wsdm-agent.github.io/1st-DeepSearch-Workshop-WSDM-2027/index.html)**最佳论文奖**。"
 
 - month: 2026-10-01
   text: "I started an internship at [Tencent Hunyuan](https://hy.tencent.com/), working in the same area as my Ph.D. research."
+  zh: "开始在[腾讯混元](https://hy.tencent.com/)实习，研究方向与博士课题一致。"
 
 - month: 2026-10-01
   text: "[CCA](https://aclanthology.org/2026.findings-emnlp.1123/) and [BID-SPO](https://aclanthology.org/2026.findings-emnlp.239/) appeared in **Findings of EMNLP 2026**."
+  zh: "[CCA](https://aclanthology.org/2026.findings-emnlp.1123/) 和 [BID-SPO](https://aclanthology.org/2026.findings-emnlp.239/) 收录于 **Findings of EMNLP 2026**。"
 
 - month: 2026-10-01
   text: "In [QERA](https://arxiv.org/abs/2610.35083), we study how asking questions first helps agents uncover implicit requirements."
+  zh: "新预印本 [QERA](https://arxiv.org/abs/2610.35083)：先提出问题，如何帮助智能体找出隐含需求？"
 
 - month: 2026-09-01
   text: "I finished my part-time role at AgentecFusion and now serve as an advisor."
+  zh: "结束在 AgentecFusion 的兼职工作，目前担任公司顾问。"
 
 - month: 2026-08-01
   text: "[EviPath](https://doi.org/10.1145/3770855.3817782) was presented as an **oral at KDD 2026** in Jeju. I also presented [HAAF](https://arxiv.org/abs/2603.14987) at the Agent4IR workshop."
+  zh: "[EviPath](https://doi.org/10.1145/3770855.3817782) 在 **KDD 2026 主会作口头报告**。我也在 Agent4IR 研讨会上介绍了 [HAAF](https://arxiv.org/abs/2603.14987)。"
 
 - month: 2026-08-01
   text: "We released [TREK](https://github.com/TonyQJH/TREK-A-Travel-Reasoning-and-Evaluation-Kit-for-LLM-Agents-in-Complex-Trip-Planning), an open benchmark with 800 travel planning tasks and a deterministic evaluator."
+  zh: "开源 [TREK](https://github.com/TonyQJH/TREK-A-Travel-Reasoning-and-Evaluation-Kit-for-LLM-Agents-in-Complex-Trip-Planning) 旅行规划基准，包含 800 个任务及确定性评估器。"
 
 - month: 2026-07-01
   text: "[Geometric Collapse](https://icml.cc/virtual/2026/poster/63395) appeared at **ICML 2026**."
+  zh: "[Geometric Collapse](https://icml.cc/virtual/2026/poster/63395) 发表于 **ICML 2026**。"
 
 - month: 2026-04-01
   text: "[RECODE-H](https://iclr.cc/virtual/2026/poster/10010312) appeared at **ICLR 2026**. Our [survey on trustworthy agentic AI](https://doi.org/10.20935/AcadAI8260) appeared in *Academia AI and Applications*."
+  zh: "[RECODE-H](https://iclr.cc/virtual/2026/poster/10010312) 发表于 **ICLR 2026**。[可信智能体综述](https://doi.org/10.20935/AcadAI8260)发表于 *Academia AI and Applications*。"
 
 - month: 2026-03-01
   text: "I joined AgentecFusion as part-time Research Lead and Technical Director."
+  zh: "加入 AgentecFusion，兼职担任研究负责人兼技术总监。"
 
 - month: 2025-09-01
   text: "I started my Ph.D. at CUHK with Prof. Irwin King."
+  zh: "在香港中文大学开始博士研究，导师为 Irwin King 教授。"

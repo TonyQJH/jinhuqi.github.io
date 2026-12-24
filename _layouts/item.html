@@ -3,24 +3,39 @@ layout: base
 ---
 
 {% assign parent = site.data.navigation.main | where: "collection", page.collection | first %}
+{% assign key = page.url | split: '/' | last %}
+{% assign cn = site.data.chinese[key] %}
+{% assign insight = site.data.papers[key] %}
 <article class="reading">
   <header class="page-head item-head">
-    <a class="back text-link" href="{{ parent.url | relative_url }}">{% include icon.html name="right" %} {{ parent.title }}</a>
-    <h1>{{ page.title | escape }}</h1>
+    <a class="back text-link" href="{{ parent.url | relative_url }}">{% include icon.html name="right" %} <span data-zh="{{ parent.zh }}">{{ parent.title }}</span></a>
+    <h1 data-zh="{{ insight.title_zh | default: cn.title | escape }}">{{ page.title | escape }}</h1>
+    {% if insight %}<p class="zh-only original-title" lang="en">{{ page.title | escape }}</p>{% endif %}
     <p class="lede">
-      {% if page.forthcoming %}Accepted for presentation at {% endif %}
-      {% if page.venue_url %}<a href="{{ page.venue_url }}">{{ page.venue }}</a> · {% elsif page.venue %}{{ page.venue }} · {% endif %}
-      {{ page.presentation_date | default: page.date | date: "%b %Y" }}
-      {% if page.location %} · {{ page.location }}{% endif %}
+      {% if page.forthcoming %}<span data-zh="已录用，将在以下研讨会报告：">Accepted for presentation at </span>{% endif %}
+      {% if page.venue_url %}<a href="{{ page.venue_url }}">{{ page.venue }}</a> · {% elsif page.venue %}<span data-zh="{{ cn.venue | escape }}">{{ page.venue }}</span> · {% endif %}
+      {% assign when = page.presentation_date | default: page.date %}
+      <span data-zh="{{ when | date: '%Y 年 %m 月' }}">{{ when | date: "%b %Y" }}</span>
+      {% if page.location %} · <span data-zh="{{ cn.location | default: '中国香港' }}">{{ page.location }}</span>{% endif %}
     </p>
-    {% if page.award == "Best Paper Award" %}<p class="distinction">Selected for the workshop’s {{ page.award }}</p>{% endif %}
+    {% if page.award == "Best Paper Award" %}<p class="distinction" data-zh="入选该研讨会最佳论文奖">Selected for the workshop’s {{ page.award }}</p>{% endif %}
     {% if page.collection == 'publications' %}
       <p class="authors">{{ page.authors | escape | replace: '**Jinhu Qi**', '<strong>Jinhu Qi</strong>' }}</p>
-      {% if page.contribution %}<p class="muted small">{{ page.contribution }}</p>{% endif %}
+      {% if page.contribution %}<p class="muted small" data-zh="Jinhu Qi 与 Wentao Zhang 为共同第一作者。">{{ page.contribution }}</p>{% endif %}
+      {% if insight %}<p class="finding" data-zh="{{ insight.finding_zh | escape }}">{{ insight.finding | escape }}</p>{% endif %}
       {% include paper-links.html paper=page %}
     {% endif %}
   </header>
-  <div class="prose">
+  <div class="prose" id="article-body">
     {{ content }}
   </div>
+  {% assign translated_body = insight.detail_zh | default: cn.body %}
+  {% if translated_body %}
+    <template id="article-zh">
+      {% if page.collection == 'portfolio' and content contains '<img' %}
+        {{ content | split: '</p>' | first }}</p>
+      {% endif %}
+      {{ translated_body | markdownify }}
+    </template>
+  {% endif %}
 </article>
