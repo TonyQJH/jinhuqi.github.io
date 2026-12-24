@@ -5,7 +5,7 @@
 {%- assign names = ref.authors | remove: '**' | split: ', ' -%}
 {%- assign surname = names | first | split: ' ' | last | downcase -%}
 {%- assign key = ref.url | split: '/' | last | slice: 11, 100 | remove: '-' -%}
-{%- assign venue = ref.venue | split: ' — ' | first | strip_html -%}
+{%- assign venue = ref.venue | split: ' — ' | first | strip_html | split: '&' | join: '\&' -%}
 {%- case ref.category -%}
 {%- when 'conferences' -%}{% assign type = 'inproceedings' %}
 {%- when 'manuscripts' -%}{% assign type = 'article' %}
@@ -18,8 +18,9 @@
   year = {{ left }}{{ bib_year }}{{ right }},
   {% if type == 'inproceedings' %}booktitle = {{ left }}{{ venue }}{{ right }},
   {% elsif type == 'article' %}journal = {{ left }}{{ venue | split: ', ' | first }}{{ right }},
-  {% else %}archivePrefix = {arXiv},
+  {% elsif ref.arxiv %}archivePrefix = {arXiv},
   eprint = {{ left }}{{ ref.arxiv | split: '/' | last }}{{ right }},
+  {% else %}howpublished = {{ left }}{{ venue }}{{ right }},
   {% endif %}{% if ref.forthcoming %}note = {{ left }}Accepted for presentation at {{ venue }}{{ right }},
   {% endif %}{% if ref.doi contains 'doi.org/' %}doi = {{ left }}{{ ref.doi | split: 'doi.org/' | last }}{{ right }},
   {% endif %}url = {{ left }}{{ ref.paperurl | default: ref.doi | default: ref.arxiv }}{{ right }}

@@ -25,9 +25,11 @@ list and citations. The fonts and illustrations are served locally.
   to the corresponding SVG filename. For accepted work with an arXiv version,
   `forthcoming: true` keeps the arXiv citation until proceedings are published.
 - `_data/papers.yml` uses the same keys for bilingual takeaways, Chinese
-  descriptions and the research galaxy. Set a unique short `label`, a `topic`,
-  `[x,y]` percentages and any related labels. Each undirected edge is declared
-  only once. These editorial relationships do not represent citations.
+  descriptions and the research galaxy. Give each work a unique short `label`
+  and a `topic` ID from `_data/galaxy.yml`. The map lays out each topic
+  automatically. List related labels in `related` only once per pair; these
+  links represent shared themes, not citations. `award: Best Paper Award` in
+  the publication front matter adds a gold ring without changing the topic.
 - The UI language is remembered locally. `?lang=zh` and `?lang=en` override it.
   Chinese reading versions live in `_data/chinese.yml`, `_data/papers.yml` and
   `_includes/research-zh.html`. News, CV and menu translations sit beside the

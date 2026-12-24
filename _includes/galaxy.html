@@ -1,25 +1,50 @@
 <section id="sky-panel" hidden aria-label="Research galaxy" data-label-zh="论文星系">
   <div class="stellar-map">
-    <div class="sky" role="group" aria-label="Choose a paper" data-label-zh="选择一篇论文">
-      <svg class="constellations" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-        <g class="orbits" transform="rotate(-22 50 50)">
-          <ellipse cx="50" cy="50" rx="52" ry="32"/>
-          <ellipse cx="50" cy="50" rx="69" ry="44"/>
-        </g>
-        <g class="edges"></g>
-      </svg>
-      {% assign sky_papers = site.publications | sort: 'date' | reverse %}
-      {% for work in sky_papers %}
-        {% assign key = work.url | split: '/' | last %}
-        {% assign point = site.data.papers[key] %}
-        <button type="button" class="star{% if work.award == 'Best Paper Award' %} prize{% endif %}"
-          data-key="{{ key }}" data-topic="{{ point.topic | default: 'evaluation' }}"
-          data-x="{{ point.position[0] }}" data-y="{{ point.position[1] }}"
-          data-related="{{ point.related | join: '|' }}" aria-controls="star-detail" aria-pressed="false">
-          <span class="star-dot"></span>
-          <span class="star-name">{{ point.label | default: work.title | truncate: 12 | escape }}</span>
+    <div class="atlas">
+      <div class="sky" tabindex="0" role="group" aria-label="Paper map. Arrow keys pan, plus and minus zoom, 0 resets." data-label-zh="论文星图。方向键平移，加减键缩放，数字 0 复位。">
+        <div class="sky-plane">
+          {% for group in site.data.galaxy %}
+            <div class="cluster" data-topic="{{ group.id }}">
+              <div class="orbit" aria-hidden="true"></div>
+              <button type="button" class="cluster-title" data-focus="{{ group.id }}" aria-pressed="false">
+                <span class="topic-label" data-zh="{{ group.zh }}">{{ group.en | escape }}</span>
+                <span class="topic-size"></span>
+              </button>
+            </div>
+          {% endfor %}
+          <svg class="constellations" aria-hidden="true"><g class="edges"></g></svg>
+          {% assign sky_papers = site.publications | sort: 'date' | reverse %}
+          {% for work in sky_papers %}
+            {% assign key = work.url | split: '/' | last %}
+            {% assign point = site.data.papers[key] %}
+            <button type="button" class="star{% if work.award == 'Best Paper Award' %} prize{% endif %}"
+              data-key="{{ key }}" data-topic="{{ point.topic | default: 'evaluation' }}"
+              data-name="{{ point.label | default: key | escape }}"
+              data-related="{{ point.related | join: '|' | escape }}" aria-controls="star-detail" aria-pressed="false">
+              <span class="star-dot"></span>
+              <span class="star-name">{{ point.label | default: work.title | truncate: 12 | escape }}</span>
+            </button>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="sky-tools" role="group" aria-label="Map controls" data-label-zh="星图控制">
+        <span class="map-hint" data-zh="拖动平移 · 滚轮缩放">Drag to pan · Scroll to zoom</span>
+        <button type="button" data-zoom="-1" aria-label="Zoom out" data-label-zh="缩小">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg>
         </button>
-      {% endfor %}
+        <span class="zoom-level">100%</span>
+        <button type="button" data-zoom="1" aria-label="Zoom in" data-label-zh="放大">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg>
+        </button>
+        <button type="button" class="reset-view" aria-label="Reset view" data-label-zh="视图复位">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4m6 0h4v4m0 6v4h-4m-6 0H3v-4"/><circle cx="10" cy="10" r="2.6"/></svg>
+          <span data-zh="复位">Reset</span>
+        </button>
+        <button type="button" class="orbit-toggle" aria-pressed="false" aria-label="Auto-rotate" data-label-zh="自动旋转">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="play-mark" d="M6 4l10 6-10 6z"/><path class="pause-mark" d="M7 5v10M13 5v10"/></svg>
+          <span data-zh="旋转">Rotate</span>
+        </button>
+      </div>
     </div>
     <div id="star-detail" aria-live="polite" aria-atomic="true">
       <div class="star-topic"></div>
@@ -32,15 +57,21 @@
       </div>
     </div>
   </div>
-  <div class="sky-legend">
-    <span data-topic="context" data-zh="上下文与记忆">Context &amp; memory</span>
-    <span data-topic="agents" data-zh="智能体与规划">Agents &amp; planning</span>
-    <span data-topic="retrieval" data-zh="检索与知识">Retrieval &amp; knowledge</span>
-    <span data-topic="evaluation" data-zh="可信度与评测">Trust &amp; evaluation</span>
-    <span class="prize" data-zh="最佳论文奖">Best Paper Award</span>
+  <div class="sky-legend" role="group" aria-label="Highlight papers" data-label-zh="高亮论文">
+    <button type="button" data-focus="all" aria-pressed="true" data-zh="全部">All</button>
+    {% for group in site.data.galaxy %}
+      <button type="button" data-focus="{{ group.id }}" data-topic="{{ group.id }}" aria-pressed="false">
+        <span class="topic-label" data-zh="{{ group.zh }}">{{ group.en | escape }}</span>
+        <span class="topic-size"></span>
+      </button>
+    {% endfor %}
+    <button type="button" data-focus="prize" aria-pressed="false">
+      <span class="topic-label" data-zh="最佳论文奖">Best Paper Award</span>
+      <span class="topic-size"></span>
+    </button>
   </div>
   <p class="sky-caption">
-    <span data-zh="星点大小表示被引量，空心表示未显示计数。连线表示研究主题关联，不代表互相引用。">Size reflects citations; hollow stars have no reported count. Lines indicate shared research themes, not citations.</span>
+    <span data-zh="点图例高亮，再点恢复。金环表示获奖，星点大小表示被引量，空心表示未显示计数。连线表示主题关联。">Select a legend item to highlight it, again to clear. Gold rings mark awards. Size reflects citations; hollow stars have no reported count. Lines show thematic links.</span>
     <a href="{{ site.author.googlescholar | escape }}">Scholar · <span data-snapshot-date="papers">{{ site.data.citations.papers_as_of }}</span></a>
   </p>
 </section>
