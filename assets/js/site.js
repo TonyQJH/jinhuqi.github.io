@@ -1,4 +1,18 @@
 (() => {
+  // The initial fragment scroll can use the article's pre-font layout.
+  // Leave history restoration and any subsequent user navigation alone.
+  const fragment = location.hash;
+  if (fragment && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+    window.addEventListener('pageshow', async () => {
+      await document.fonts.ready;
+      requestAnimationFrame(() => {
+        if (location.hash === fragment && !navigator.userActivation?.hasBeenActive) {
+          document.querySelector(':target')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
+      });
+    }, { once: true });
+  }
+
   const themeButton = document.getElementById('theme');
   const html = document.documentElement;
   themeButton.setAttribute('aria-pressed', html.dataset.theme === 'dark');
